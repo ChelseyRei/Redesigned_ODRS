@@ -7,14 +7,15 @@
   --text: #222;
   --muted: #666;
   --line: #d3d5db;
-  --field: #fff;
+  --field: #fde3e6;
+  --edge: #d9808a;
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: none;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 16px;
+  padding: 90px 16px 16px;
   background: rgba(20, 0, 0, .55);
   color: var(--text);
   font-size: 15px;
@@ -27,19 +28,25 @@
   width: 100%;
   max-width: 400px;
   overflow: hidden;
-  background: var(--card);
-  border-top: 5px solid var(--maroon);
-  border-radius: 12px;
+  background: #f6f6f6;
+  border-top: 2px solid var(--maroon);
+  border-radius: 4px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
 }
+
 #modal .hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--line);
+  padding: 14px 20px 6px;
 }
-#modal h2 { margin: 0; color: var(--maroon); font-size: 22px; }
+
+#modal h2 { 
+  margin: 0;
+  color: #555;
+  font-size: 28px; 
+}
+
 #modal .x {
   padding: 0;
   background: none;
@@ -49,19 +56,39 @@
   line-height: 1;
   cursor: pointer;
 }
-#modal .bd { padding: 18px 20px; }
+
+#modal .bd { 
+  padding: 18px 20px; 
+}
+
 #modal .ft {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   padding: 14px 20px;
-  background: var(--bar);
-  border-top: 1px solid var(--line);
+  background: #fff;
+  border-top: 2px solid var(--maroon);
 }
 
-#modal .fld { margin-bottom: 14px; }
-#modal label.l { display: block; margin: 0 0 5px; font-size: 14px; font-weight: 700; }
-#modal label.l small { color: var(--muted); font-weight: 400; }
+#modal .fld { 
+  margin-bottom: 14px;
+}
+
+#modal label.l { 
+  display: block; 
+  margin: 0 0 5px; 
+  font-size: 14px; 
+  font-weight: 700; 
+}
+
+#modal label.l small { 
+  display: inline;
+  color: inherit; 
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit; 
+}
+
 #modal input[type="email"],
 #modal input[type="password"],
 #modal input[type="text"] {
@@ -69,17 +96,30 @@
   padding: 9px 11px;
   background: var(--field);
   color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
   font: inherit;
   font-size: 14px;
 }
-#modal input:focus { border-color: var(--maroon); }
+#modal input:focus { 
+  border-color: var(--maroon); 
+}
+
 #modal input:focus-visible,
-#modal .btn:focus-visible { outline: 3px solid #f0b400; outline-offset: 1px; }
+#modal .btn:focus-visible { 
+  outline: 3px solid #f0b400; 
+  outline-offset: 1px; 
+}
+
 #modal .bad { border-color: var(--red) !important; }
 
-#modal .err { display: none; margin-top: 4px; color: var(--red); font-size: 12px; }
+#modal .err { 
+  display: none; 
+  margin-top: 4px; 
+  color: var(--red); 
+  font-size: 12px; 
+}
+
 #modal .fld:has(.bad) .err { display: block; }
 
 /* password field with eye icon only */
@@ -102,24 +142,50 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e6da4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24'/%3E%3Cpath d='M1 1l22 22'/%3E%3C/svg%3E");
 }
 
-#modal .forgot { display: block; margin-top: 5px; color: var(--blue); font-size: 12px; text-align: right; }
-#modal .terms { margin: 6px 0 0; color: var(--muted); font-size: 12px; font-style: italic; }
-#modal .terms a { color: var(--blue); }
+#modal .forgot { 
+  display: block; 
+  margin-top: 5px; 
+  color: #555; 
+  text-decoration: underline;
+  font-size: 12px; 
+  text-align: right; }
+
+#modal .terms { 
+  margin: 6px 0 0; 
+  color: var(--muted); 
+  font-size: 12px; 
+  font-style: italic; 
+}
+
+#modal .terms a { 
+  color: var(--maroon); 
+}
 
 #modal .btn {
   display: inline-block;
   padding: 9px 22px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 4px;
   color: #fff;
-  font: 600 14px inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
   font-family: inherit;
   text-decoration: none;
   cursor: pointer;
 }
-#modal .btn.blue { background: var(--blue); }
-#modal .btn.red { background: var(--red); }
-#modal .btn:hover { filter: brightness(1.08); }
+
+#modal .btn.blue { 
+  background: var(--blue); 
+}
+
+#modal .btn.red { 
+  background: var(--maroon); 
+}
+
+#modal .btn:hover { 
+  filter: brightness(1.08); 
+}
 
 
 .login-toast {

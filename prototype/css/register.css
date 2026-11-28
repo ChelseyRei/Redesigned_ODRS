@@ -299,6 +299,9 @@ label.l {
 }
 
 label.l small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.2;
     font-weight: 400;
     color: var(--muted)
 }
@@ -583,3 +586,79 @@ input[type="password"]::-ms-clear { display: none; }
 .pw button.on {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e6da4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24'/%3E%3Cpath d='M1 1l22 22'/%3E%3C/svg%3E");
 }
+
+:root { --fieldp: #fde3e6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --fieldp: #3d2527; }
+}
+
+body { background: var(--card); }
+main { max-width: 1320px; }
+
+header .brand { 
+    color: var(--muted); 
+    font-size: 26px; 
+}
+
+header .brand svg { 
+    width: 40px;
+    height: 40px; 
+    color: var(--maroon); 
+}
+
+header .nav { 
+    display: none; 
+}
+
+.notice {
+  display: inline-block;
+  padding: 10px 36px;
+  background: var(--maroon);
+  color: #fff;
+  border: 0;
+  border-radius: 3px;
+  font-size: 15px;
+}
+
+.notice b { color: #fff; }
+
+input[type="text"], input[type="email"], input[type="password"],
+input[type="tel"], select, textarea {
+  background: var(--fieldp);
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--maroon); }
+
+.card { 
+    background: var(--bg); 
+    border: 0; 
+    border-radius: 0; 
+}
+
+.card h3 { 
+    padding: 14px 16px; 
+    font-size: 14px; 
+}
+
+.card .in { padding: 20px 16px; }
+
+.checks input { 
+    width: 30px; 
+    height: 30px; 
+    margin-top: 0; 
+}
+.checks label { align-items: center; }
+.checks label:last-child a { 
+    color: var(--red); 
+    font-weight: 700; 
+}
+
+.btn.green {
+  padding: 11px 18px;
+  background: var(--maroon);
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.btn.green:hover { background: var(--maroon-d); }

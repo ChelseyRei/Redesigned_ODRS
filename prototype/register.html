@@ -6,15 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>PUP ODRS – Register</title>
     <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/login-modal.css">
 </head>
 
 <body>
     <header>
-        <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.8">
-                <path d="M6 2h8l5 5v15H6z" />
-                <path d="M14 2v5h5M9 12h7M9 16h7" />
-            </svg><span>Online Document Request</span></a>
+        <a class="brand" href="index.html"><img src="assets/icons/system-logo-icon.svg" alt="" width="40" height="40"><span>Online Document Request System</span></a>
         <nav class="nav">
             <a class="btn blue" href="register.html">Register</a>
             <a class="btn red" href="#login">Login</a>
@@ -62,7 +59,7 @@
             <section class="card">
                 <h3>Personal Information</h3>
                 <div class="in">
-                    <div class="fld"><label class="l" for="ln">Last Name:<span class="req">*</span></small></label><input
+                    <div class="fld"><label class="l" for="ln">Last Name:<span class="req">*</span><small>(while in PUP)</small></label><input
                             id="ln" type="text" placeholder="Last Name (while in PUP)" data-req>
                         <div class="err">Required.</div>
                     </div>
@@ -70,7 +67,7 @@
                             id="fn" type="text" placeholder="First Name" data-req>
                         <div class="err">Required.</div>
                     </div>
-                    <div class="fld"><label class="l" for="mn">Middle Name:<span class="req">*</span></label><input
+                    <div class="fld"><label class="l" for="mn">Middle Name:<small>(while in PUP)</small></label><input
                             id="mn" type="text" placeholder="Middle Name (while in PUP)" data-req>
                         <div class="err">Required unless you have no middle name.</div><label class="mid"><input
                                 type="checkbox" id="nomid"> I don’t have a middle name</label>

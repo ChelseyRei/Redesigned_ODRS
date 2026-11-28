@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online Document Request</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="./css/portal.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.2.0/js/bootstrap.min.js" defer></script>
+    <script src="./js/portal.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+            <div class="navbar-container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="select-reg.html" id="brand-home-link">
+                        <span class="logo-icon" role="img" aria-hidden="true"></span>
+                        <span><strong>Online Document Request</strong></span>
+                    </a>
+                </div>
+                <div class="header-actions" id="header-actions" style="display: none;">
+                    <button type="button" id="register-btn" class="header-register-btn">Register</button>
+                    <button type="button" id="login-btn" class="header-login-btn">Login</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="body" id="body">
+        <div id="registrar-selection">
+            <section class="odrs-banner">
+                <img src="./assets/images/02-Pylon.jpg" alt="" class="odrs-banner-img" aria-hidden="true">
+                <div class="odrs-banner-overlay" aria-hidden="true"></div>
+                <div class="odrs-logo-container">
+                    <img src="./assets/images/01-PUPLogo.png" alt="PUP-Logo">
+                </div>
+                <h1 class="odrs-initials-title">
+                    <span class="odrs-initial">O</span>nline
+                    <span class="odrs-initial">D</span>ocument
+                    <span class="odrs-initial">R</span>equest
+                    <span class="odrs-initial">S</span>ystem
+                </h1>
+            </section>
+
+            <section class="registrar-selection" aria-label="Registrar Selection">
+                <button type="button" id="registrar-toggle-btn" class="registrar-selection-heading" aria-expanded="true" aria-controls="registrar-list">
+                    <span class="registrar-heading-left">
+                        <span class="glyphicon glyphicon-education" aria-hidden="true"></span>
+                        <span>Select your Registrar<span class="required-asterisk" aria-hidden="true">*</span></span>
+                    </span>
+                    <span class="glyphicon glyphicon-chevron-down registrar-toggle-caret" aria-hidden="true"></span>
+                </button>
+
+                <ul id="registrar-list" class="registrar-list">
+                    <li class="registrar-item">
+                        <a href="home.html" class="registrar-link"
+                           data-branch="For Students and Graduates of PUP Sta. Mesa, Manila (Main)"
+                           data-subtext="(Bachelor Degree / Traditional Undergrad)">
+                            University Registrar - Sta. Mesa, Manila (Main)
+                            <span class="registrar-subtext">(Bachelor Degree / Traditional Undergrad)</span>
+                        </a>
+                    </li>
+                    <li class="registrar-item">
+                        <a href="home.html" class="registrar-link"
+                           data-branch="For Students and Graduates of PUP Open University"
+                           data-subtext="(Open University System)">
+                            Open University
+                        </a>
+                    </li>
+                    <li class="registrar-item">
+                        <a href="home.html" class="registrar-link"
+                           data-branch="For Students and Graduates of PUP College of Law"
+                           data-subtext="(Juris Doctor / College of Law)">
+                            College of Law
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer-wrapper">
+        <nav class="navbar navbar-default navbar-fixed-bottom" role="navigation" id="div_footer">
+            <div class="footer-container">
+                <div class="footer-text">
+                    <div>
+                        © 2026 Polytechnic University of the Philippines |
+                        <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a>
+                        |
+                        <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a>
+                    </div>
+                    <div>
+                        Contact us at:
+                        <span class="footer-contact-text">5335-1787</span>
+                        local 285, 238, 389, 293, 740 ·
+                        <span class="footer-contact-text">Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </footer>
+</body>
+</html>

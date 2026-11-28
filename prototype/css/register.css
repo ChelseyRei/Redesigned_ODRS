@@ -661,4 +661,25 @@ input:focus, select:focus, textarea:focus { border-color: var(--maroon); }
   font-size: 16px;
   font-weight: 700;
 }
+
 .btn.green:hover { background: var(--maroon-d); }
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: inline-block;
+  background-color: var(--maroon);
+  -webkit-mask: url("../assets/icons/system-logo-icon.svg") no-repeat center / contain;
+  mask: url("../assets/icons/system-logo-icon.svg") no-repeat center / contain;
+}
+.title .reg-icon {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  display: inline-block;
+  background-color: var(--maroon);
+  -webkit-mask: url("../assets/icons/register-icon.svg") no-repeat center / contain;
+  mask: url("../assets/icons/register-icon.svg") no-repeat center / contain;
+}

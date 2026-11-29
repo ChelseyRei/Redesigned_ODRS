@@ -61,7 +61,7 @@ $('#submit').onclick = () => {
     if (pw.value && pw.value.length < 8) { pw.classList.add('bad'); ok = false }
     if (p2.value !== pw.value) { p2.classList.add('bad'); ok = false }
     if (!$('#c1').checked || !$('#c2').checked || !$('#c3').checked) { ok = false; toast('Please tick all three confirmation boxes.'); $('.toast').style.background = 'var(--red)' }
-    if (ok) { $('.toast').style.background = 'var(--green-d)'; toast('Account created (prototype)') }
+    if (ok) { $('.toast').style.background = 'var(--green-d)'; toast('Account created!') }
 };
 $$('#v-register input,#v-register select,#v-register textarea').forEach(f => f.addEventListener('input', () => f.classList.remove('bad')));
 // Load login modal from external HTML file

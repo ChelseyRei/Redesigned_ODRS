@@ -48,7 +48,7 @@
       });
       if (ok) {
         toast('Login successful (prototype)');
-        setTimeout(closeModal, 900);
+        setTimeout(function () { window.location.href = 'new-request.html'; }, 900);
       }
     };
     ['#lu', '#lp'].forEach(function (id) {

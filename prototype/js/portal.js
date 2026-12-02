@@ -76,11 +76,12 @@ $(function () {
     }
 
     function bindEvents() {
-        $('#read-instructions-btn').on('click', function (e) {
-            if ($('#instructions-page').length) {
-                e.preventDefault();
-                showInstructionsView(true);
-            }
+        $('#register-btn').on('click', function () {
+            window.location.href = 'register.html';
+        });
+
+        $('#login-btn').on('click', function () {
+            window.location.hash = 'login';
         });
 
         $('#back-to-home-btn').on('click', function () {

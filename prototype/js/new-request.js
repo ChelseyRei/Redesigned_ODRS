@@ -213,20 +213,12 @@ const filterMenu = document.getElementById("filterMenu");
 const filterBtn = document.getElementById("filterBtn");
 const showAllBtn = document.getElementById("showAllBtn");
 
-const currentLevel = studentLevel.value;
-
-const details = credentialDetails[currentLevel]?.[id];
-
-const price = details?.price ?? 0;
-const processingDays = details?.processingDays ?? 0;
-
-
 function getCurrentLevel() {
 	const selectedValue = studentLevel?.value?.trim();
 
 	const levelMap = {
 		"3": "undergraduate",
-		"2": "graduate"
+		"4": "graduate"
 	};
 
 	return levelMap[selectedValue] || null;
@@ -604,3 +596,16 @@ document.getElementById('requestForm').addEventListener('submit', function(event
     // This code ONLY runs if all 'required' fields are valid
     window.location.href = './requests.html';
   });
+
+  // Called by the Update buttons in new-request.html
+function enableFunction(select) {
+	select.disabled = false;
+	select.focus();
+}
+
+// Called when Purpose of Request changes: the text box appears only for "Other"
+function OtherTagEnable(value) {
+	const otherInput = document.getElementById("otherPurpose");
+	otherInput.hidden = value !== "Other";
+	if (otherInput.hidden) otherInput.value = "";
+}

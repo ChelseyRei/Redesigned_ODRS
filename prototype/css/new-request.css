@@ -1,59 +1,3 @@
-#user-icon {
-    height: 100%;
-    display: inline-block;
-    padding: 6px 6px;
-    /* 6px top/bottom, 12px left/right */
-}
-
-.glyphicon {
-    color: #777777;
-}
-
-#Collapsible {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
-}
-
-#toggle-btn {
-    height: 34px;
-    width: 100%;
-}
-
-.semText {
-    padding: 6px 12px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1;
-    color: #555;
-    text-align: center;
-    background-color: #eee;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    vertical-align: middle;
-}
-
-#Year {
-    padding: 6px 12px;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1;
-    color: #555;
-    text-align: center;
-    background-color: #eee;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-
-    width: 1%;
-    white-space: nowrap;
-    vertical-align: middle;
-}
-
-.SubDiv {
-    display: flex;
-    justify-content: space-between;
-}
-
 :root {
   --maroon: #850000;
   --maroon-dark: #700000;
@@ -78,69 +22,10 @@ body {
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 
-.site-header {
-  min-height: 78px;
-  padding: 12px 5.5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 3px solid var(--maroon);
-  gap: 18px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #555;
-  font-size: clamp(21px, 2.5vw, 29px);
-  font-weight: 700;
-  text-decoration: none;
-  letter-spacing: -.5px;
-}
-
-.brand-icon {
-  color: var(--maroon);
-  font-size: 43px;
-  line-height: 1;
-  font-weight: 700;
-}
-
-.logout-button {
-  color: white;
-  background: var(--maroon);
-  border: 3px solid var(--gold);
-  border-radius: 13px;
-  padding: 8px 15px;
-  font-weight: 700;
-  white-space: nowrap;
-  font-size: 16px;
-}
-
 .logout-button span { font-size: 23px; vertical-align: -2px; }
-
-.page-shell {
-  width: min(89%, 1220px);
-  margin: 24px auto 42px;
-}
-
-.main-nav {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 6px;
-}
 
 .main-nav li {
     list-style-type: none;
-}
-
-.nav-link {
-  color: #555;
-  text-decoration: none;
-  padding: 8px 10px;
-  border-bottom: 3px solid transparent;
-  font-weight: 600;
 }
 
 .nav-link span { color: var(--maroon); font-size: 21px; vertical-align: -2px; }

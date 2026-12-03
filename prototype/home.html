@@ -1,3 +1,4 @@
+<!-- home.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,26 +8,40 @@
     <title>Online Document Request</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.2.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="./css/portal.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/login-modal.css">
+    <link rel="stylesheet" href="css/header.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.2.0/js/bootstrap.min.js" defer></script>
     <script src="./js/portal.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+    <script src="js/accounts.js" defer></script>
+    <script src="js/login.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/accessibility-widget.js" defer data-position="bottom-left"></script>
 </head>
 <body>
-    <header class="navbar navbar-default navbar-fixed-top">
-        <div class="navbar-container">
-            <div class="navbar-header">
-                <a class="navbar-brand" href="select-reg.html" id="brand-home-link">
-                    <span class="logo-icon" aria-hidden="true"></span>
-                    <strong>Online Document Request</strong>
-                </a>
-            </div>
-            <div class="header-actions" id="header-actions">
-                <button type="button" id="register-btn" class="header-register-btn">Register</button>
-                <button type="button" id="login-btn" class="header-login-btn">Login</button>
-            </div>
-        </div>
-    </header>
+    <header class="app-header">
+  <a class="app-brand" href="index.html">
+    <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="app-logo-holes">
+          <rect width="24" height="24" fill="#fff"/>
+          <path d="M13.9 1.6V6.2Q13.9 7.1 14.8 7.1H19.2Q19.8 7.1 19.4 6.6L14.5 1.7Q13.9 1.1 13.9 1.6Z" fill="#000"/>
+          <rect x="6" y="10.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="13.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="16.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="19.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+        </mask>
+      </defs>
+      <path mask="url(#app-logo-holes)" fill="currentColor" d="M13.2 0L19.4 4.5Q21 5.8 21 7.8V22Q21 24 19 24H5Q3 24 3 22V2Q3 0 5 0Z"/>
+    </svg>
+    <span>Online Document Request System</span>
+  </a>
+
+    <div class="header-actions">
+    <button type="button" id="register-btn" class="header-register-btn">Register</button>
+    <button type="button" id="login-btn" class="header-login-btn">Login</button>
+    </div>
+</header>
 
     <main class="body" id="body">
         <div id="branch">
@@ -239,6 +254,12 @@
         </div>
     </main>
 
+    <!-- Footer -->
+<footer class="site-footer">
+  <p>© 2026 Polytechnic University of the Philippines | <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> | <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a></p>
+  <p>Contact us at: <a href="tel:5335-1787">5335-1787</a> local 285, 238, 389, 293, 740 · Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</p>
+</footer>
+
     <div class="modal fade" id="mod_docDetails" tabindex="-1" role="dialog" aria-labelledby="docDetailsModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -386,23 +407,57 @@
         </div>
     </div>
 
-    <footer class="navbar navbar-default navbar-fixed-bottom" id="div_footer">
-        <div class="footer-container">
-            <div class="footer-text">
-                <div>
-                    © 2026 Polytechnic University of the Philippines |
-                    <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a>
-                    |
-                    <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a>
-                </div>
-                <div>
-                    Contact us at:
-                    <span class="footer-contact-text">5335-1787</span>
-                    local 285, 238, 389, 293, 740 ·
-                    <span class="footer-contact-text">Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</span>
-                </div>
-            </div>
+    <!-- Inline icons: these show without a local server -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="logo-holes">
+      <rect width="24" height="24" fill="#fff"/>
+      <path d="M13.9 1.6V6.2Q13.9 7.1 14.8 7.1H19.2Q19.8 7.1 19.4 6.6L14.5 1.7Q13.9 1.1 13.9 1.6Z" fill="#000"/>
+      <rect x="6" y="10.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+      <rect x="6" y="13.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+      <rect x="6" y="16.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+      <rect x="6" y="19.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+    </mask>
+  </defs>
+  <symbol id="icon-logo" viewBox="0 0 24 24" fill="currentColor">
+    <path mask="url(#logo-holes)" d="M13.2 0L19.4 4.5Q21 5.8 21 7.8V22Q21 24 19 24H5Q3 24 3 22V2Q3 0 5 0Z"/>
+  </symbol>
+  <symbol id="icon-register" viewBox="8 16 496 496">
+    <path d="M278 69H54A22 22 0 0 0 32 91V465A22 22 0 0 0 54 487H427A22 22 0 0 0 449 465V240" fill="none" stroke="currentColor" stroke-width="38"/>
+    <g transform="translate(301.5 218.5) rotate(-45)" fill="currentColor">
+      <path d="M-193 0L-136.5-56.5H136.5V56.5H-136.5Z"/>
+      <path d="M176.8-56.5H212A20 20 0 0 1 232-36.5V36.5A20 20 0 0 1 212 56.5H176.8Z"/>
+    </g>
+  </symbol>
+</svg>
+<!-- Login pop-up -->
+<div id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="hd">
+      <h2 id="login-title">Login</h2>
+      <button type="button" class="x" id="close" aria-label="Close">&times;</button>
+    </div>
+    <div class="bd">
+      <div class="fld">
+        <label class="l" for="lu">Username: (Email)</label>
+        <input id="lu" type="email" placeholder="user@gmail.com" autocomplete="username">
+      </div>
+      <div class="fld">
+        <label class="l" for="lp">Password:</label>
+        <div class="pw">
+          <input id="lp" type="password" placeholder="Password" autocomplete="current-password">
+          <button type="button" data-show="lp" aria-label="Show password"></button>
         </div>
-    </footer>
+        <span class="forgot">I forgot my username/password</span>
+      </div>
+      <p class="terms">By using this service, you understood and agree to the PUP Online Services
+        <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> and
+        <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a>.</p>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn red" id="dologin">Login</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

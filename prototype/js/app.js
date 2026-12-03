@@ -1,21 +1,13 @@
-const appFooter = document.getElementById('app-footer');
-const footerToggle = document.getElementById('footer-toggle');
+// app.js: shared behavior for every page.
+// accounts.js must load before this file.
 
-if (appFooter && footerToggle) {
+// The logo goes to new-request.html when someone is logged in.
+// Otherwise it goes to the page's data-guest value (default: index.html).
+document.querySelectorAll('.app-brand').forEach((logo) => {
+  logo.href = getSessionEmail() ? 'new-request.html' : (logo.dataset.guest || 'index.html');
+});
 
-  const updateFooterHeight = () => {
-    if (!appFooter.hidden) {
-      document.documentElement.style.setProperty('--footer-height', `${appFooter.offsetHeight}px`);
-    }
-  };
-
-  footerToggle.addEventListener('click', () => {
-    appFooter.hidden = !appFooter.hidden;
-    footerToggle.setAttribute('aria-expanded', String(!appFooter.hidden));
-    updateFooterHeight();
-  });
-
-  window.addEventListener('resize', updateFooterHeight);
-  window.addEventListener('load', updateFooterHeight);
-  updateFooterHeight();
-}
+// Log out: clear the saved login. The button's own link then opens index.html.
+document.querySelectorAll('.btn-logout').forEach((button) => {
+  button.addEventListener('click', () => clearSession());
+});

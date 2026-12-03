@@ -213,20 +213,12 @@ const filterMenu = document.getElementById("filterMenu");
 const filterBtn = document.getElementById("filterBtn");
 const showAllBtn = document.getElementById("showAllBtn");
 
-const currentLevel = studentLevel.value;
-
-const details = credentialDetails[currentLevel]?.[id];
-
-const price = details?.price ?? 0;
-const processingDays = details?.processingDays ?? 0;
-
-
 function getCurrentLevel() {
 	const selectedValue = studentLevel?.value?.trim();
 
 	const levelMap = {
 		"3": "undergraduate",
-		"2": "graduate"
+		"4": "graduate"
 	};
 
 	return levelMap[selectedValue] || null;
@@ -597,10 +589,63 @@ document.addEventListener("DOMContentLoaded", () => {
 	renderRows();
 });
 
-document.getElementById('requestForm').addEventListener('submit', function(event) {
-    // Prevent the default form reload
-    event.preventDefault(); 
-    
-    // This code ONLY runs if all 'required' fields are valid
-    window.location.href = './requests.html';
-  });
+// ---------- Save the request, then open the Requests page ----------
+function buildRequestFromForm() {
+	const level = getCurrentLevel();
+	if (!level) return null;
+
+	const today = new Date();
+
+	const documents = [...document.querySelectorAll('.document-check:checked')].map((checkbox) => {
+		const id = checkbox.dataset.id;
+		const quantityInput = document.querySelector(`.quantity-input[data-id="${id}"]`);
+		const details = credentialDetails[level]?.[id] || { price: 0 };
+
+		return {
+			name: checkbox.closest('label').textContent.trim(),
+			quantity: quantityInput.valueAsNumber || 1,
+			price: details.price,
+		};
+	});
+
+	const selectedText = (id) => document.getElementById(id).selectedOptions[0]?.textContent.trim() || '';
+	const purpose = document.getElementById('purpose').value === 'Other'
+		? document.getElementById('otherPurpose').value.trim()
+		: selectedText('purpose');
+
+	return {
+		controlNumber: makeControlNumber(today),
+		dateFiled: formatDate(today),
+		dateVerified: 'Not yet verified',
+		documents,
+		clearance: level === 'graduate' ? 'Graduate Students' : 'Undergraduate Students',
+		course: selectedText('program'),
+		purpose,
+		status: 'For Receiving',
+		paid: false,
+		releaseDate: 'Not yet scheduled',
+	};
+}
+
+document.getElementById('requestForm').addEventListener('submit', (event) => {
+	event.preventDefault();
+
+	const request = buildRequestFromForm();
+	if (!request || request.documents.length === 0) return;
+
+	saveRequest(request);
+	window.location.href = 'requests.html';
+});
+
+  // Called by the Update buttons in new-request.html
+function enableFunction(select) {
+	select.disabled = false;
+	select.focus();
+}
+
+// Called when Purpose of Request changes: the text box appears only for "Other"
+function OtherTagEnable(value) {
+	const otherInput = document.getElementById("otherPurpose");
+	otherInput.hidden = value !== "Other";
+	if (otherInput.hidden) otherInput.value = "";
+}

@@ -1,112 +1,16 @@
-/* Layout */
-.container-wide {
-  max-width: 1728px;
-}
-
-/* Header */
-.app-header {
-  background: var(--color-background);
-  border-bottom: 2px solid var(--color-primary);
-}
-
-.app-header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-md);
-  padding-top: var(--space-sm);
-  padding-bottom: var(--space-sm);
-}
-
-.brand-logo {
-  width: 32px;
-  height: 32px;
-  color: var(--color-primary);
-}
-
-.btn-logout {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  padding: 0 var(--space-md);
-  background: var(--color-primary);
-  color: #FFFFFF;
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.btn-logout:hover {
-  text-decoration: none;
-  filter: brightness(0.92);
-}
-
-/* Tabs */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-lg);
-  padding-top: var(--space-md);
-}
-
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  color: var(--color-text);
-  font-weight: bold;
-  text-decoration: none;
-  border-bottom: 3px solid transparent;
-}
-
-.tab:hover {
-  text-decoration: none;
-  border-bottom-color: var(--color-border);
-}
-
-.tab .icon {
-  color: var(--color-primary);
-}
-
-.tab[aria-current="page"] {
-  border-bottom-color: var(--color-highlight);
-}
-
-/* Page title bar */
-main.container {
-  padding-bottom: calc(var(--footer-height, 90px) + var(--space-lg));
-}
-
-.page-bar {
-  margin: var(--space-md) 0 0;
-  padding: var(--space-sm) var(--space-md);
-  background: var(--color-primary);
-  color: #FFFFFF;
-  font-size: var(--font-size-base);
-  font-weight: bold;
-}
-
-/* Profile header */
-:has(> .profile) {
-  background: var(--color-soft-bg);
-  padding: var(--space-md);
-}
-
 .profile {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-md);
-  padding: 0 0 var(--space-md) 0;
-  background: transparent;
+  margin-bottom: var(--space-md);
 }
 
 .profile-name {
   margin: 0;
-  font-size: var(--font-size-heading-mobile);
+  font-size: 22px;
   font-weight: bold;
+  overflow-wrap: anywhere;
 }
 
 .profile-meta {
@@ -114,15 +18,16 @@ main.container {
   font-weight: bold;
 }
 
+/* ---------- Photo ---------- */
 .photo {
+  flex-shrink: 0;
   width: 140px;
-  margin: 0 auto;
 }
 
 .photo-frame {
   position: relative;
   aspect-ratio: 1 / 1;
-  border: 2px solid var(--color-text-muted);
+  border: 2px solid var(--color-border);
   background: var(--color-soft-bg);
 }
 
@@ -142,19 +47,18 @@ main.container {
   width: 42px;
   height: 44px;
   padding: 0;
-  background: var(--color-soft-bg);
-  color: var(--color-primary);
   border: 0;
-  cursor: pointer;
+  background: var(--clear);
+  color: var(--color-primary);
 }
 
 .photo-bar {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: var(--space-sm);
   padding: 0 var(--space-sm);
-  border: 2px solid var(--color-text-muted);
+  border: 2px solid var(--color-border);
   border-top: 0;
   background: var(--color-soft-bg);
 }
@@ -167,20 +71,18 @@ main.container {
   min-width: 44px;
   min-height: 44px;
   padding: 0 4px;
-  background: none;
   border: 0;
+  background: none;
   color: var(--color-text);
-  font: inherit;
   font-size: var(--font-size-small);
   font-weight: bold;
-  cursor: pointer;
 }
 
-/* Settings panels */
+/* ---------- Settings panels ---------- */
 .settings-grid {
   display: grid;
+  grid-template-columns: 1fr;
   gap: var(--space-md);
-  margin-top: var(--space-md);
 }
 
 .panel {
@@ -194,36 +96,30 @@ main.container {
   justify-content: space-between;
   gap: var(--space-sm);
   min-height: 44px;
-  padding-left: var(--space-md);
-  padding-right: var(--space-sm);
+  padding: 0 var(--space-sm) 0 var(--space-md);
   background: var(--color-primary);
   color: #FFFFFF;
 }
 
 .panel-head h2 {
-  margin: 0;
   font-size: var(--font-size-small);
-  font-weight: bold;
   text-transform: uppercase;
+}
+
+.panel-body {
+  min-height: 400px;
+  padding: var(--space-md);
 }
 
 .btn-edit {
   min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-sm);
+  border: 0;
   background: var(--color-primary);
   color: var(--color-highlight);
-  border: 0;
-  font: inherit;
   font-size: var(--font-size-small);
   font-weight: bold;
-  cursor: pointer;
-}
-
-.panel-body {
-  padding: var(--space-md);
-  min-height: 400px;
-  box-sizing: border-box;
 }
 
 .info-list {
@@ -250,9 +146,8 @@ main.container {
 }
 
 .password-title {
-  margin: 0 0 var(--space-md);
+  margin-bottom: var(--space-md);
   font-size: var(--font-size-base);
-  color: var(--color-text);
 }
 
 .password-form {
@@ -260,7 +155,7 @@ main.container {
   gap: var(--space-md);
 }
 
-/* Form fields (password panel and dialogs) */
+/* ---------- Form fields (password panel and dialogs) ---------- */
 .field {
   display: grid;
   gap: 4px;
@@ -269,8 +164,8 @@ main.container {
 
 .field > label,
 .field > .field-label {
-  font-weight: bold;
   color: var(--color-primary);
+  font-weight: bold;
 }
 
 .field input:not([type="radio"]),
@@ -279,11 +174,10 @@ main.container {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  font: inherit;
-  color: var(--color-text);
-  background: var(--color-input-bg);
   border: 1px solid var(--color-border);
   border-radius: 4px;
+  background: var(--color-input-bg);
+  color: var(--color-text);
 }
 
 .field textarea {
@@ -291,16 +185,10 @@ main.container {
   resize: vertical;
 }
 
-.field input::placeholder,
-.field textarea::placeholder {
-  color: var(--color-text-muted);
-  opacity: 1;
-}
-
 .hint {
   margin: 4px 0 0;
-  font-size: var(--font-size-small);
   color: var(--color-text-muted);
+  font-size: var(--font-size-small);
 }
 
 .date-row {
@@ -327,7 +215,6 @@ main.container {
   gap: var(--space-sm);
   min-height: 44px;
   font-weight: normal;
-  color: var(--color-text);
 }
 
 .choice-group input {
@@ -336,89 +223,12 @@ main.container {
   accent-color: var(--color-primary);
 }
 
-/* Dialogs */
-.dialog {
-  width: min(92vw, 560px);
-  max-height: 90vh;
-  padding: 0;
-  border: 0;
-  color: var(--color-text);
-  background: var(--color-background);
-  overflow-y: auto;
-}
-
-.dialog-small {
-  width: min(92vw, 380px);
-}
-
-.dialog::backdrop {
-  background: var(--color-overlay);
-}
-
-.dialog-form {
-  margin: 0;
-}
-
-.dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
-  border-bottom: 2px solid var(--color-primary);
-}
-
-.dialog-head h2 {
-  margin: 0;
-  font-size: var(--font-size-heading-mobile);
-  color: var(--color-primary);
-}
-
-.dialog-x {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.dialog-body {
-  padding: var(--space-md) var(--space-lg);
-}
-
-.dialog-body > p {
-  margin: 0;
-}
-
-.dialog-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
-  border-top: 1px solid var(--color-border);
-}
-
-.dialog-center {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-lg);
-}
-
-.btn-caps {
-  text-transform: uppercase;
-}
-
+/* ---------- Dialog content ---------- */
 .form-card {
   border: 1px solid var(--color-border);
 }
 
 .form-card-head {
-  margin: 0;
   padding: var(--space-sm) var(--space-md);
   background: var(--color-primary);
   color: #FFFFFF;
@@ -434,9 +244,9 @@ main.container {
 }
 
 .section-label {
-  margin: 0 0 var(--space-sm);
-  font-size: var(--font-size-base);
+  margin-bottom: var(--space-sm);
   color: var(--color-primary);
+  font-size: var(--font-size-base);
 }
 
 .sample-photo {
@@ -462,7 +272,7 @@ main.container {
   max-width: 280px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
-  border: 2px solid var(--color-text-muted);
+  border: 2px solid var(--color-border);
   background: var(--color-background);
   color: var(--color-primary);
 }
@@ -470,4 +280,50 @@ main.container {
 .zoom-icon {
   width: 75%;
   height: 75%;
+}
+
+/* ---------- Tablet (576px and up): two panels, password full width ---------- */
+@media (min-width: 576px) {
+  .settings-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel-password {
+    grid-column: 1 / -1;
+  }
+
+  .dialog .field {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+  }
+}
+
+/* ---------- Desktop (992px and up): three panels in one row ---------- */
+@media (min-width: 992px) {
+  .settings-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+  }
+
+  .panel-password {
+    grid-column: auto;
+  }
+
+  .profile-name {
+    font-size: var(--font-size-heading);
+  }
+}
+
+/* ---------- Uploaded photo (replaces the default icon) ---------- */
+img.avatar {
+  padding: 0;
+  object-fit: cover;
+}
+
+img.zoom-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

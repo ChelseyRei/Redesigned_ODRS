@@ -1,20 +1,25 @@
-// Text shown on the page for each radio button value
+// settings.js: the Account Settings page (settings.html)
+// accounts.js must load before this file. app.js handles the logo and log out.
+
+// Text shown for the radio values
 const DISPLAY_TEXT = {
   status: { undergraduate: 'Undergrad', graduate: 'Graduate' },
   admittedAs: { freshman: 'New Freshman', transferee: 'Transferee' },
 };
 
-// Placeholder text in the name fields. The header keeps "NAME HERE" until a real name is saved.
-const NAME_PLACEHOLDERS = ['LAST NAME', 'FIRST NAME', 'MIDDLE NAME'];
+// Sample program list, the same as on the registration page
+const PROGRAMS = ['BS Computer Science', 'BS Information Technology', 'BS Accountancy',
+  'BS Business Administration', 'BS Education', 'BS Engineering', 'BA Communication'];
 
-// Dropdown lists
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];
 
+// Dropdown lists, used by select[data-list]
 const LISTS = {
   months: MONTHS,
   days: Array.from({ length: 31 }, (_, i) => String(i + 1)),
   years: Array.from({ length: 67 }, (_, i) => String(2026 - i)), // 2026 back to 1960
+  programs: PROGRAMS,
 };
 
 document.querySelectorAll('select[data-list]').forEach((select) => {
@@ -22,89 +27,124 @@ document.querySelectorAll('select[data-list]').forEach((select) => {
   select.innerHTML = `<option value="">${select.dataset.placeholder}</option>${options.join('')}`;
 });
 
-// Show course and year graduated only when Status is Graduate
-const statusInputs = document.querySelectorAll('input[name="status"]');
-const graduateFields = document.querySelectorAll('[data-graduate-only]');
+// The course dropdown in the Educational dialog (graduates only)
+document.getElementById('ed-course').innerHTML =
+  '<option value="">SELECT</option>' + PROGRAMS.map((program) => `<option>${program}</option>`).join('');
 
+// ---------- Graduate fields ----------
+// Dialog: course and year graduated show only when Status is Graduate
 function syncGraduateFields() {
   const checked = document.querySelector('input[name="status"]:checked');
   const isGraduate = checked !== null && checked.value === 'graduate';
-  graduateFields.forEach((field) => {
+  document.querySelectorAll('[data-graduate-only]').forEach((field) => {
     field.hidden = !isGraduate;
     field.querySelectorAll('select').forEach((select) => {
-      select.disabled = !isGraduate; // disabled fields are skipped by form validation
+      select.disabled = !isGraduate; // disabled fields are skipped when saving
     });
   });
 }
 
-statusInputs.forEach((input) => input.addEventListener('change', syncGraduateFields));
-syncGraduateFields();
+document.querySelectorAll('input[name="status"]').forEach((input) => {
+  input.addEventListener('change', syncGraduateFields);
+});
 
-// Text currently shown on the page for a field name
-function shownText(name) {
-  const element = document.querySelector(`[data-field="${name}"]`);
-  return element ? element.textContent.trim() : null;
+// Page: the Program Graduated and Year Graduated rows show only for graduates
+function showGraduateRows(isGraduate) {
+  document.querySelectorAll('[data-graduate-row]').forEach((row) => {
+    row.hidden = !isGraduate;
+  });
 }
 
-// Update every place on the page that shows this field
+// ---------- Show saved values on the page ----------
 function setText(name, value) {
   document.querySelectorAll(`[data-field="${name}"]`).forEach((element) => {
     element.textContent = value;
   });
 }
 
-// Copy the text on the page into a dialog's fields when it opens
-function fillDialog(dialog) {
-  dialog.querySelectorAll('input[name], select[name], textarea[name]').forEach((field) => {
-    const shown = shownText(field.name);
-    if (shown === null) return;
+function showPhoto(src) {
+  document.querySelectorAll('[data-photo]').forEach((image) => {
+    image.src = src;
+    image.hidden = false;
+  });
+  document.querySelectorAll('[data-photo-default]').forEach((icon) => {
+    icon.setAttribute('hidden', '');
+  });
+}
 
+// Fill the page from a profile. With no profile (nobody logged in), the placeholder text stays.
+function renderProfile(profile) {
+  if (!profile) return;
+
+  const values = {
+    lastName: profile.lastName,
+    firstName: profile.firstName,
+    middleName: profile.middleName,
+    dobMonth: profile.dobMonth,
+    dobDay: profile.dobDay,
+    dobYear: profile.dobYear,
+    address: profile.address,
+    email: profile.email,
+    mobile: profile.mobile,
+    phone: profile.phone,
+    studentNumber: profile.studentNumber,
+    status: DISPLAY_TEXT.status[profile.status],
+    yearAdmitted: profile.yearAdmitted,
+    admittedAs: DISPLAY_TEXT.admittedAs[profile.admittedAs],
+    courseAdmitted: profile.courseAdmitted,
+    highSchool: profile.highSchool,
+    hsYear: profile.hsYear,
+    elementary: profile.elementary,
+    elemYear: profile.elemYear,
+    course: profile.course,
+    yearGraduated: profile.yearGraduated,
+  };
+
+  Object.entries(values).forEach(([name, value]) => {
+    if (value !== undefined) setText(name, value || '—'); // an empty saved value shows a dash
+  });
+
+  const fullName = [profile.firstName, profile.middleName, profile.lastName].filter(Boolean).join(' ');
+  if (fullName) setText('fullName', fullName);
+
+  showGraduateRows(profile.status === 'graduate');
+  if (profile.photo) showPhoto(profile.photo);
+}
+
+// ---------- Dialogs ----------
+// Copy a profile into a dialog's fields. Field names match the profile keys.
+function fillDialog(dialog, profile) {
+  dialog.querySelectorAll('input[name], select[name], textarea[name]').forEach((field) => {
     if (field.type === 'radio') {
-      field.checked = DISPLAY_TEXT[field.name]?.[field.value] === shown;
+      field.checked = profile ? profile[field.name] === field.value : field.defaultChecked;
     } else {
-      // Leave placeholder text out, so fields that were never filled stay empty
-      field.value = shown === field.placeholder ? '' : shown;
+      field.value = profile && profile[field.name] !== undefined ? profile[field.name] : '';
     }
   });
 }
 
-// Copy the values from a dialog back onto the page when it is saved
+// Save the dialog's values to the logged-in account and show them on the page
 function saveDialog(dialog) {
+  if (!dialog.querySelector('[name]')) return; // photo and password dialogs have no fields to save here
+
+  const changes = {};
   dialog.querySelectorAll('input[name], select[name], textarea[name]').forEach((field) => {
-    // Graduate-only fields have no matching text on the page, so skip them
-    if (!document.querySelector(`[data-field="${field.name}"]`)) return;
-
-    let value = '';
     if (field.type === 'radio') {
-      if (!field.checked) return;
-      value = DISPLAY_TEXT[field.name]?.[field.value] ?? field.value;
-    } else if (field.tagName === 'SELECT') {
-      if (field.selectedIndex <= 0) return; // placeholder, nothing chosen
-      value = field.options[field.selectedIndex].text;
-    } else {
-      value = field.value.trim();
+      if (field.checked) changes[field.name] = field.value;
+    } else if (!field.disabled) {
+      changes[field.name] = field.value.trim();
     }
-
-    if (value) setText(field.name, value);
   });
 
-  updateFullName();
+  renderProfile({ ...(getCurrentProfile() || {}), ...changes });
+  updateCurrentProfile(changes); // false when nobody is logged in: the change then shows for this visit only
 }
 
-// The header shows first, middle, and last name together, skipping placeholder text
-function updateFullName() {
-  const parts = ['firstName', 'middleName', 'lastName']
-    .map((name) => shownText(name))
-    .filter((text) => text && !NAME_PLACEHOLDERS.includes(text));
-
-  if (parts.length > 0) setText('fullName', parts.join(' '));
-}
-
-// Open a dialog: fill it with the current values first
+// Open a dialog: fill it with the saved profile first
 document.querySelectorAll('[data-open]').forEach((button) => {
   button.addEventListener('click', () => {
     const dialog = document.getElementById(button.dataset.open);
-    fillDialog(dialog);
+    fillDialog(dialog, getCurrentProfile());
     syncGraduateFields();
     dialog.showModal();
   });
@@ -115,19 +155,59 @@ document.querySelectorAll('[data-close]').forEach((button) => {
   button.addEventListener('click', () => button.closest('dialog').close(''));
 });
 
-// Close when the user clicks the dimmed area outside a dialog
+// Clicking the dimmed area outside a dialog closes it
 document.querySelectorAll('dialog').forEach((dialog) => {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close('');
   });
 });
 
-// Save: when a dialog form is submitted, copy its values onto the page
+// Save buttons inside the edit dialogs
 document.querySelectorAll('dialog form').forEach((form) => {
   form.addEventListener('submit', () => saveDialog(form.closest('dialog')));
 });
 
-// Password change: check that the new passwords match, then ask for confirmation
+// ---------- Profile photo ----------
+// Shrink the picture to about 300 pixels so it fits in browser storage
+function resizeImage(file, maxSize) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = reject;
+      image.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(image.width * scale);
+        canvas.height = Math.round(image.height * scale);
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('photo-input').addEventListener('change', async (event) => {
+  const input = event.target;
+  const file = input.files[0];
+  input.value = '';
+  if (!file || !file.type.startsWith('image/')) return;
+
+  try {
+    const photo = await resizeImage(file, 300);
+    updateCurrentProfile({ photo });
+    showPhoto(photo);
+    document.getElementById('photo-requirements').close();
+  } catch (error) {
+    alert('That picture could not be read. Try another file.');
+  }
+});
+
+// ---------- Change password ----------
+// Checks that the new passwords match, then asks for confirmation
 const passwordForm = document.getElementById('password-form');
 const confirmDialog = document.getElementById('confirm-password');
 const successDialog = document.getElementById('password-success');
@@ -143,10 +223,13 @@ passwordForm.addEventListener('submit', (event) => {
   }
 });
 
-// Show the success message only if the user pressed Confirm
 confirmDialog.addEventListener('close', () => {
   if (confirmDialog.returnValue === 'confirm') {
     passwordForm.reset();
     successDialog.showModal();
   }
 });
+
+// ---------- Start ----------
+renderProfile(getCurrentProfile());
+syncGraduateFields();

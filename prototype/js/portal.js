@@ -83,6 +83,14 @@ $(function () {
             }
         });
 
+        $('#register-btn').on('click', function () {
+            window.location.href = 'register.html';
+        });
+
+        $('#login-btn').on('click', function () {
+            window.location.hash = 'login';
+        });
+
         $('#back-to-home-btn').on('click', function () {
             showInstructionsView(false);
         });

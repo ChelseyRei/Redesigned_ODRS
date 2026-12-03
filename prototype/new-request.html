@@ -1,13 +1,15 @@
+<!-- new-request.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Request | Online Document Request System</title>
- <link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/requests-store.js" defer></script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/new-request.css">
-<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -85,19 +87,35 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="app-header">
-  <div class="container container-wide app-header-inner">
-    <a class="brand" href="index.html">
-      <svg class="icon brand-logo" aria-hidden="true"><use href="#icon-logo"/></svg>
-      <span>Online Document Request System</span>
-    </a>
-    <a class="btn-logout" href="index.html">
-      <svg class="icon" aria-hidden="true"><use href="#icon-logout"/></svg>
-      <span>Log out</span>
-    </a>
-  </div>
+  <a class="app-brand" href="index.html">
+    <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="app-logo-holes">
+          <rect width="24" height="24" fill="#fff"/>
+          <path d="M13.9 1.6V6.2Q13.9 7.1 14.8 7.1H19.2Q19.8 7.1 19.4 6.6L14.5 1.7Q13.9 1.1 13.9 1.6Z" fill="#000"/>
+          <rect x="6" y="10.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="13.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="16.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="19.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+        </mask>
+      </defs>
+      <path mask="url(#app-logo-holes)" fill="currentColor" d="M13.2 0L19.4 4.5Q21 5.8 21 7.8V22Q21 24 19 24H5Q3 24 3 22V2Q3 0 5 0Z"/>
+    </svg>
+    <span>Online Document Request System</span>
+  </a>
+
+    <div class="header-actions">
+        <a class="btn-logout" href="index.html">
+            <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 3.7V1.2H1.2V22.8H14.5V20.3"/>
+            <path d="M6.2 12H22.8M18.1 7.3L22.8 12L18.1 16.9"/>
+            </svg>
+            <span>Log out</span>
+        </a>
+    </div>
 </header>
 
-<nav class="container container-wide tabs" aria-label="Account navigation">
+<nav class="container-wide tabs" aria-label="Account navigation">
   <a class="tab" href="new-request.html" aria-current="page">
     <svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>
     New Request
@@ -111,10 +129,10 @@
     Account Settings
   </a>
 </nav>
-    <main id="main" class="container container-wide">
+    <main id="main" class="container-wide page-card">
         <div class="col-sm-12 col-md-12">
             <section class="request-panel" id="new-request">
-                <div class="panel-heading">New Request</div>
+                <div class="page-bar">New Request</div>
                 <form id="requestForm">
                     <div class="form-content">
                         <div class="wide-field">
@@ -1070,26 +1088,17 @@
         </div>
     </main>
 
+<!-- Footer -->
+<footer class="site-footer">
+  <p>© 2026 Polytechnic University of the Philippines | <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> | <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a></p>
+  <p>Contact us at: <a href="tel:5335-1787">5335-1787</a> local 285, 238, 389, 293, 740 · Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</p>
+</footer>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <footer>
-        <br><br>
-        <nav class="navbar navbar-default navbar-fixed-bottom" role="navigation" style="box-shadow: 1px 1px 10px black;"
-            id="div_footer">
-            <div class="container" style="padding: 10px;">
-                <div class="footer-text">
-                    <div>© 2026 Polytechnic University of the Philippines | <a href="#">Terms of Use</a> | <a
-                            href="#">Privacy Statement</a></div>
-                    <div>Contact us at: <a href="tel:5335-1787">5335-1787</a> local 285, 238, 389, 293, 740 · <a
-                            href="#">Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </footer>
-
-    <script src="./js/requests.js" defer></script>
-    <script src="./js/new-request.js" defer></script>
+    <script src="js/accounts.js"></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/new-request.js" defer></script>
+    <script src="js/accessibility-widget.js" defer></script>
 </body>
-
 </html>

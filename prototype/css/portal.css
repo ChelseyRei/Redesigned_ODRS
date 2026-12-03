@@ -236,7 +236,7 @@ header .navbar-brand strong {
 
 #body.body {
     width: 100%;
-    padding: 76px var(--space-md) 148px;
+    padding: 76px var(--space-md) 32px;
 }
 
 .instructions-container {
@@ -1156,7 +1156,7 @@ details[open] > .odrs-summary .odrs-summary-caret {
 
 @media (min-width: 576px) {
     #body.body {
-        padding: 76px var(--space-lg) 148px;
+        padding: 76px var(--space-lg) 32px;
     }
 
     .odrs-banner,
@@ -1205,7 +1205,7 @@ details[open] > .odrs-summary .odrs-summary-caret {
     }
 
     #body.body {
-        padding: 62px 10px 168px;
+        padding: 62px 10px 32px;
     }
 
     .branch-jumbotron {
@@ -1341,5 +1341,19 @@ details[open] > .odrs-summary .odrs-summary-caret {
     .branch-feature-col {
         width: 33.333333%;
         margin-bottom: 8px;
+    }
+}
+
+.logo-svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+@media (max-width: 767px) {
+    .logo-svg {
+        width: 20px;
+        height: 20px;
     }
 }

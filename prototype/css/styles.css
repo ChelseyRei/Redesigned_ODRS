@@ -265,7 +265,10 @@ h2 {
 
 /* Layout */
 .container-wide {
-  max-width: 1728px;
+  width: 95%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 3vw, 48px);
 }
 
 /* Header */

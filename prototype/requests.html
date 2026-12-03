@@ -93,115 +93,13 @@
                     <!-- Requests table -->
                     <div>
                         <table class="table table-hover panel table-bordered" cellspacing="0" rules="all" border="1" style="border-collapse:collapse;">
-                            <tbody>
+                            <tbody id="requestRows">
                             <tr align="center" style="white-space:nowrap;">
                                 <th scope="col">Control Number</th>
                                 <th scope="col">Details</th>
                                 <th scope="col">Status</th>
                                 <th scope="col">Tentative Release Date</th>
                                 <th scope="col">Action</th>
-                            </tr>
-
-                            <!-- Request 1 -->
-                            <tr align="center">
-                                <td class="text-left" data-label="Control Number">
-                                    123456-0164<hr style="margin: 0px; border-color: gray;">
-                                    <b>Date Filed:</b><br>
-                                    17/11/2026<br>
-                                    <b>Date Verified:</b><br>
-                                    17/11/2026
-                                </td>
-                                <td class="text-left" data-label="Details">
-                                    <b>Document:</b> Informative Copy of Grades<br>
-                                    <b>Clearance:</b> Undergraduate Students<br>
-                                    <b>Course:</b> BACHELOR OF SCIENCE IN COMPUTER SCIENCE<br>
-                                    <b>Purpose:</b> Scholarship
-                                </td>
-                                <td class="text-center status" data-label="Status">
-                                    <span class="label label-warning">For Receiving</span>
-                                    <button type="button" class="btn btn-default btn-xs help-btn" data-toggle="modal" data-target="#modal_clearanceFlow" title="View status flow">?</button>
-                                </td>
-                                <td class="text-center status" data-label="Tentative Release Date">
-                                    <div class="release-date"><p>Not yet scheduled</p></div>
-                                    <span class="label label-warning paid-label">UNPAID</span>
-                                </td>
-                                <td class="text-center action" data-label="Action">
-                                    <div class="action-btns">
-                                        <button type="button" class="btn btn-primary btn-sm view-details" data-toggle="modal" data-target="#myModal">
-                                            <span class="glyphicon glyphicon-th"></span> View Details
-                                        </button>
-                                        <button type="button" class="btn btn-warning btn-sm pay-btn" data-toggle="modal" data-target="#mod_instructions">
-                                            Payment Options
-                                        </button>
-                                        <a href="#" target="_blank" class="btn btn-danger cancel-btn">Cancel</a>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <!-- Request 2 -->
-                            <tr align="center">
-                                <td class="text-left" data-label="Control Number">
-                                    20260720-0164<hr style="margin: 0px; border-color: gray;">
-                                    <b>Date Filed:</b><br>
-                                    20/07/2026<br>
-                                    <b>Date Verified:</b><br>
-                                    21/07/2026
-                                </td>
-                                <td class="text-left" data-label="Details">
-                                    <b>Document:</b> Transcript of Records<br>
-                                    <b>Clearance:</b> Undergraduate Students<br>
-                                    <b>Course:</b> BACHELOR OF SCIENCE IN COMPUTER SCIENCE<br>
-                                    <b>Purpose:</b> Scholarship<br>
-                                </td>
-                                <td class="text-center status" data-label="Status">
-                                    <span class="label label-primary">Ready for Pickup</span>
-                                    <button type="button" class="btn btn-default btn-xs help-btn" data-toggle="modal" data-target="#modal_clearanceFlow" title="View status flow">?</button>
-                                </td>
-                                <td class="text-center status" data-label="Tentative Release Date">
-                                    <div class="release-date"><p>November 30, 2026</p></div>
-                                    <span class="label label-success paid-label"><span class="glyphicon glyphicon-ok"></span>&nbsp;PAID</span>
-                                </td>
-                                <td class="text-center action" data-label="Action">
-                                    <div class="action-btns">
-                                        <button type="button" class="btn btn-primary btn-sm view-details" data-toggle="modal" data-target="#myModal">
-                                            <span class="glyphicon glyphicon-th"></span> View Details
-                                        </button>
-                                        <a href="#" target="_blank" class="btn btn-danger btn-sm voucher-btn">Claiming Voucher</a>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <!-- Request 3 -->
-                            <tr align="center">
-                                <td class="text-left" data-label="Control Number">
-                                    20250416-0020<hr style="margin: 0px; border-color: gray;">
-                                    <b>Date Filed:</b><br>
-                                    16/04/2025<br>
-                                    <b>Date Verified:</b><br>
-                                    21/04/2025
-                                </td>
-                                <td class="text-left" data-label="Details">
-                                    <b>Document:</b> Informative Copy of Grades<br>
-                                    <b>Clearance:</b> Undergraduate Students<br>
-                                    <b>Course:</b> BACHELOR OF SCIENCE IN COMPUTER SCIENCE<br>
-                                    <b>Purpose:</b> Scholarship<br>
-                                </td>
-                                <td class="text-center status" data-label="Status">
-                                    <div class="label label-success"><span class="glyphicon glyphicon-ok"></span>&nbsp;Released</div>
-                                    <button type="button" class="btn btn-default btn-xs help-btn" data-toggle="modal" data-target="#modal_clearanceFlow" title="View status flow">?</button>
-                                </td>
-                                <td class="text-center status" data-label="Tentative Release Date">
-                                    <div></div>
-                                    <span class="label label-success paid-label"><span class="glyphicon glyphicon-ok"></span>&nbsp;PAID</span>
-                                </td>
-                                <td class="text-center action" data-label="Action">
-                                    <div class="action-btns">
-                                        <button type="button" class="btn btn-primary btn-sm view-details" data-toggle="modal" data-target="#myModal">
-                                            <span class="glyphicon glyphicon-th"></span> View Details
-                                        </button>
-                                        <a href="#" target="_blank" class="btn btn-danger btn-sm voucher-btn">Claiming Voucher</a>
-                                    </div>
-                                </td>
                             </tr>
                             </tbody>
                         </table>
@@ -314,36 +212,10 @@
     <br>
 </div>
 
-<footer>
-    <nav class="navbar navbar-default navbar-fixed-bottom" role="navigation" style="box-shadow: 1px 1px 10px black;" id="div_footer">
-        <div class="container" style="padding: 10px;">
-            <div class="footer-text">
-                <div>© 2026 Polytechnic University of the Philippines | <a href="#">Terms of Use</a> | <a href="#">Privacy Statement</a></div>
-                <div>Contact us at: <a href="tel:5335-1787">5335-1787</a> local 285, 238, 389, 293, 740 · <a href="#">Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</a></div>
-            </div>
-        </div>
-    </nav>
-</footer>
-
-<button type="button" id="footer-toggle" class="footer-toggle" aria-expanded="true" aria-controls="div_footer" title="Show or hide footer">
-    <span class="glyphicon glyphicon-collapse-down"></span>
-</button>
-
-<!-- scriptss-->
-<script>
-    $('#footer-toggle').on('click', function () {
-        var $footer = $('#div_footer');
-        $footer.toggleClass('footer-hidden');
-        var hidden = $footer.hasClass('footer-hidden');
-        $(this).attr('aria-expanded', !hidden);
-        $(this).find('.glyphicon')
-            .toggleClass('glyphicon-collapse-down', !hidden)
-            .toggleClass('glyphicon-collapse-up', hidden);
-    });
-</script>
-
 <!-- Sienna accessibility widget -->
-<script src="./js/accessibility-widget.js" defer></script>
+    <script src="js/requests-store.js" defer></script>
+    <script src="js/requests.js" defer></script>
+    <script src="./js/accessibility-widget.js" defer></script>
 
 </body>
 </html>

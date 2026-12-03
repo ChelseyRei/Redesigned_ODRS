@@ -1,6 +1,6 @@
 # User Personas
 
-## Primary Persona: Jonathan Mark C. Bonifacio (Draft)
+## Primary Persona: Jonathan Mark C. Bonifacio
 
 **Age and role:** 19-year-old freshman student, PUP Sta. Mesa
 **Context:** Using ODRS for the first time to request his Informative Copy of Grades (ICG) for his first semester.

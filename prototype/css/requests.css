@@ -282,3 +282,22 @@
     min-width: 0;
   }
 }
+/* ---------- Advisory arrow (same as the home page) ---------- */
+.advisory summary {
+  position: relative;
+  padding-right: 42px;
+}
+
+.odrs-summary-caret {
+  position: absolute;
+  right: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-primary);
+  font-size: 14px;
+  transition: transform 0.18s ease;
+}
+
+.advisory[open] > summary .odrs-summary-caret {
+  transform: translateY(-50%) rotate(180deg);
+}

@@ -1,6 +1,7 @@
-// accounts.js: prototype accounts, saved in this browser only.
+// accounts.js: prototype accounts and the login session, saved in this browser only.
 // Passwords are stored as SHA-256 hashes, never as plain text.
-// Real system keeps accounts on a server; this is for the prototype onlyyy.
+// A real system keeps accounts on a server. This is for the prototype only.
+// Loaded first on every page.
 
 const ACCOUNTS_KEY = 'odrsAccounts';
 const SESSION_KEY = 'odrsSession';
@@ -25,14 +26,19 @@ function readAccounts() {
   }
 }
 
+function writeAccounts(accounts) {
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+}
+
 function findAccount(email) {
   return readAccounts()[normalizeEmail(email)] || null;
 }
 
+// Create or replace an account. profile holds the registration form values.
 function saveAccount(email, passwordHash, profile) {
   const accounts = readAccounts();
   accounts[normalizeEmail(email)] = { passwordHash, profile };
-  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+  writeAccounts(accounts);
 }
 
 function startSession(email) {
@@ -40,4 +46,42 @@ function startSession(email) {
     email: normalizeEmail(email),
     since: Date.now(),
   }));
+}
+
+function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+// Email of the logged-in account, or null when nobody is logged in
+function getSessionEmail() {
+  try {
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY));
+    return session && session.email ? session.email : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Profile of the logged-in account, or null
+function getCurrentProfile() {
+  const email = getSessionEmail();
+  if (!email) return null;
+  const account = findAccount(email);
+  return account ? account.profile : null;
+}
+
+// Merge changes into the logged-in account's profile.
+// Returns false when nobody is logged in or the browser cannot save.
+function updateCurrentProfile(changes) {
+  const email = getSessionEmail();
+  const accounts = readAccounts();
+  if (!email || !accounts[email]) return false;
+
+  accounts[email].profile = { ...accounts[email].profile, ...changes };
+  try {
+    writeAccounts(accounts);
+    return true;
+  } catch (error) {
+    return false;
+  }
 }

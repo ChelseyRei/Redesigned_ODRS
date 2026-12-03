@@ -236,7 +236,7 @@ header .navbar-brand strong {
 
 #body.body {
     width: 100%;
-    padding: 76px var(--space-md) 148px;
+    padding: 76px var(--space-md) 32px;
 }
 
 .instructions-container {
@@ -1156,7 +1156,7 @@ details[open] > .odrs-summary .odrs-summary-caret {
 
 @media (min-width: 576px) {
     #body.body {
-        padding: 76px var(--space-lg) 148px;
+        padding: 76px var(--space-lg) 32px;
     }
 
     .odrs-banner,
@@ -1205,7 +1205,7 @@ details[open] > .odrs-summary .odrs-summary-caret {
     }
 
     #body.body {
-        padding: 62px 10px 168px;
+        padding: 62px 10px 32px;
     }
 
     .branch-jumbotron {

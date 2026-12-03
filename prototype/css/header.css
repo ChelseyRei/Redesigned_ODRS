@@ -133,3 +133,34 @@
     height: 14px;
   }
 }
+
+/* ==========================================================
+   FOOTER: every page. It sits at the end of the content and scrolls with the page.
+   Side padding keeps the text clear of the accessibility button (bottom left).
+   ========================================================== */
+
+.site-footer {
+  margin-top: auto;
+  padding: 16px 80px;
+  border-top: 1px solid #767676;
+  background: #FFFFFF;
+  color: #595959;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--color-primary, #800000);
+}
+
+@media (max-width: 575px) {
+  .site-footer {
+    padding: 14px 56px;
+    font-size: 12px;
+  }
+}

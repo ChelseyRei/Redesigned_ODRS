@@ -1,3 +1,4 @@
+/* styles.css */
 :root {
   /* Brand colors */
   --color-primary: #800000;          /* PUP maroon */
@@ -50,6 +51,9 @@ body {
   line-height: var(--line-height);
   color: var(--color-text);
   background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 button,
@@ -138,7 +142,7 @@ p {
 /* The grey card that holds each page's content */
 .page-card {
   padding: var(--space-md);
-  padding-bottom: calc(var(--footer-height) + var(--space-lg));
+  padding-bottom: var(--space-lg);
   background: var(--color-soft-bg);
 }
 
@@ -309,69 +313,6 @@ p {
   margin-top: var(--space-lg);
 }
 
-/* ---------- Footer (new request and settings; requests has none) ---------- */
-.app-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1000;
-  padding: var(--space-sm) 80px;
-  border-top: 1px solid var(--color-border);
-  background: var(--color-background);
-  box-shadow: 0 -1px 10px rgba(0, 0, 0, 0.3);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-small);
-  line-height: 1.5;
-  text-align: center;
-}
-
-.app-footer.footer-hidden {
-  display: none;
-}
-
-.app-footer p {
-  margin: 0;
-}
-
-.app-footer a {
-  color: var(--color-primary);
-}
-
-.footer-toggle {
-  position: fixed;
-  right: var(--space-md);
-  bottom: calc(var(--footer-height) + var(--space-sm));
-  z-index: 1001;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #FFFFFF;
-}
-
-/* When the footer is hidden, the button drops to the bottom corner */
-.footer-toggle[aria-expanded="false"] {
-  bottom: var(--space-md);
-}
-
-.footer-toggle-icon {
-  width: 20px;
-  height: 20px;
-  transition: transform 0.2s;
-}
-
-/* The arrow points up when the footer is hidden */
-.footer-toggle[aria-expanded="false"] .footer-toggle-icon {
-  transform: rotate(180deg);
-}
-
-@media (max-width: 575px) {
-  .app-footer {
-    padding: var(--space-sm) 64px;
-  }
+main {
+  flex: 1 0 auto;
 }

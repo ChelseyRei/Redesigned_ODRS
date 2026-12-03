@@ -1,3 +1,6 @@
+// register.js: the registration form on register.html
+// accounts.js must load before this file. login.js handles the login pop-up.
+
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
@@ -34,7 +37,7 @@ fillOptions('#ey', YEARS_1990_2026);
 fillOptions('#pg', PROGRAMS);
 fillOptions('#pa', PROGRAMS);
 
-// ---------- 2. Show or hide the password (eye icons) ----------
+// ---------- 2. Show or hide the password ----------
 $$('#v-register [data-show]').forEach((button) => {
   button.setAttribute('aria-label', 'Show password');
   button.addEventListener('click', () => {
@@ -55,7 +58,6 @@ function toast(message, background = 'var(--green-d)') {
   setTimeout(() => { el.style.display = 'none'; }, 2600);
 }
 
-// Remove the red highlight as the user fixes a field
 $$('#v-register input, #v-register select, #v-register textarea').forEach((field) => {
   field.addEventListener('input', () => field.classList.remove('bad'));
   field.addEventListener('change', () => field.classList.remove('bad'));
@@ -82,6 +84,36 @@ $$('input[name=ps]').forEach((radio) => radio.addEventListener('change', syncGra
 syncGraduation();
 
 // ---------- 6. Create account ----------
+// Reads the whole form into one profile. The settings page uses these keys.
+function collectProfile() {
+  const graduated = $('input[name=ps]:checked').value === 'g';
+  const admittedIndex = $$('input[name=adm]').findIndex((radio) => radio.checked);
+
+  return {
+    lastName: $('#ln').value.trim(),
+    firstName: $('#fn').value.trim(),
+    middleName: $('#nomid').checked ? '' : $('#mn').value.trim(),
+    dobMonth: $('#mo').value,
+    dobDay: $('#dy').value,
+    dobYear: $('#yr').value,
+    address: $('#addr').value.trim(),
+    email: $('#email').value.trim(),
+    mobile: $('#mob').value.trim(),
+    phone: $('#tel').value.trim(),
+    studentNumber: $('#sn').value.trim(),
+    status: graduated ? 'graduate' : 'undergraduate',
+    yearAdmitted: $('#ya').value,
+    admittedAs: admittedIndex === 1 ? 'transferee' : 'freshman',
+    courseAdmitted: $('#pa').value,
+    course: graduated ? $('#pg').value : '',
+    yearGraduated: graduated ? $('#yg').value : '',
+    highSchool: $('#hs').value.trim(),
+    hsYear: $('#hy').value,
+    elementary: $('#el').value.trim(),
+    elemYear: $('#ey').value,
+  };
+}
+
 $('#submit').addEventListener('click', async () => {
   // Required fields must not be empty
   let missing = false;
@@ -119,7 +151,7 @@ $('#submit').addEventListener('click', async () => {
     return;
   }
 
-  // One account per email (findAccount and saveAccount come from accounts.js)
+  // One account per email
   if (findAccount(email.value)) {
     email.classList.add('bad');
     toast('An account with this email already exists. Use Login instead.', 'var(--red)');
@@ -127,10 +159,12 @@ $('#submit').addEventListener('click', async () => {
   }
 
   const passwordHash = await hashPassword(pw.value);
-  saveAccount(email.value, passwordHash, {
-    firstName: $('#fn').value.trim(),
-    lastName: $('#ln').value.trim(),
-  });
+  try {
+    saveAccount(email.value, passwordHash, collectProfile());
+  } catch (error) {
+    toast('Could not save the account in this browser.', 'var(--red)');
+    return;
+  }
 
   toast('Account created!');
   setTimeout(() => { window.location.hash = 'login'; }, 1200);

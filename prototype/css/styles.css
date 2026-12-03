@@ -1,25 +1,25 @@
 :root {
-  /* Brand colors  */
-  --color-primary: #800000;        /* PUP maroon: buttons, links, active tab */
-  --color-highlight: #FEDD0B;      /* Advisory background, filter hover */
-  --color-filter-bg: #FFFAC5;      /* Filter menu background */
-  --color-success: #126C25;        /* Payment actions */
-  --color-success-alt: #279A40;    /* "Yes" status in Requests */
-  --color-button-active: #AE3838;  /* Clicked or selected button */
-  --color-required: #E50000;       /* Mandatory asterisk */
+  /* Brand colors */
+  --color-primary: #800000;          /* PUP maroon */
+  --color-highlight: #FEDD0B;        /* yellow: selected tab, hover, advisories */
+  --color-filter-bg: #FFFAC5;        /* filter menu */
+  --color-success: #126C25;          /* totals and payment */
+  --color-success-alt: #279A40;      /* "Yes", PAID, Released */
+  --color-button-active: #AE3838;    /* clicked or selected button */
+  --color-required: #E50000;         /* mandatory asterisk */
 
   /* Neutrals */
-  --color-text: #333333;          
-  --color-text-muted: #595959;    
-  --color-background: #FFFFFF;     
-  --color-surface: #D9D9D9;       
-  --color-border: #767676;        
+  --color-text: #333333;
+  --color-text-muted: #595959;
+  --color-background: #FFFFFF;
+  --color-surface: #D9D9D9;
+  --color-border: #767676;
+  --color-label: #BCBCBC;            /* grey field labels */
+  --color-soft-bg: #F5F5F5;          /* page card */
+  --color-input-bg: #FDE3E3;         /* pink fields */
+  --color-overlay: rgba(128, 0, 0, 0.5);
 
-  /* Feedback */
-  --color-warning-text: #333333;   /* Advisory text */
-  --color-warning-bg: #FEDD0B;     /* Advisory background (yellow) */
-  --color-error: #A94442;          /* Form error text (proposed) */
-
+  /* Type */
   --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-size-base: 16px;
   --font-size-small: 14px;
@@ -27,19 +27,16 @@
   --font-size-heading-mobile: 24px;
   --line-height: 1.5;
 
+  /* Spacing */
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
-  --space-heading-top: 20px;
-  --space-heading-bottom: 10px;
 
-    /* Settings page */
-  --color-input-bg: #FDE3E3;
-  --color-soft-bg: #F5F5F5;
-  --color-overlay: rgba(128, 0, 0, 0.5);
+  /* Footer height. app.js measures the footer and updates this value. */
+  --footer-height: 90px;
 }
 
-/* Base */
+/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -55,10 +52,21 @@ body {
   background: var(--color-background);
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
 img {
+  display: block;
   max-width: 100%;
   height: auto;
-  display: block;
 }
 
 a {
@@ -69,33 +77,34 @@ a:hover {
   text-decoration: underline;
 }
 
-/* Visible keyboard focus, so people using a keyboard can see where they are */
 :focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 h1,
-h2 {
+h2,
+h3 {
+  margin: 0;
   line-height: 1.25;
 }
 
-.container {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 var(--space-md);
+p {
+  margin: 0 0 var(--space-sm);
 }
 
-/* Skip link: hidden until a keyboard user tabs to it */
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
+  z-index: 100;
   padding: var(--space-sm) var(--space-md);
   background: var(--color-text);
   color: var(--color-background);
-  z-index: 100;
 }
 
 .skip-link:focus {
@@ -103,31 +112,118 @@ h2 {
   top: var(--space-md);
 }
 
-/* Header and navigation */
+.required {
+  color: var(--color-required);
+  font-weight: bold;
+}
 
-.brand {
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- Layout (the same on every logged-in page) ---------- */
+/* 95% of the window, so content grows and shrinks with the window and with browser zoom */
+.container-wide {
+  width: 95%;
+  margin: 0 auto;
+}
+
+/* The grey card that holds each page's content */
+.page-card {
+  padding: var(--space-md);
+  padding-bottom: calc(var(--footer-height) + var(--space-lg));
+  background: var(--color-soft-bg);
+}
+
+/* Page title bar */
+.page-bar {
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: var(--font-size-base);
+  font-weight: bold;
+}
+
+/* Tables scroll sideways on small screens instead of squeezing */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+.tab {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 6px;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
   color: var(--color-text);
+  font-size: 13px;
   font-weight: bold;
   text-decoration: none;
 }
 
-/* Buttons (minimum 44px touch target) */
+.tab:hover {
+  text-decoration: none;
+  border-bottom-color: var(--color-border);
+}
+
+.tab .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+
+.tab[aria-current="page"] {
+  border-bottom-color: var(--color-highlight);
+}
+
+@media (min-width: 576px) {
+  .tabs {
+    justify-content: flex-start;
+    gap: var(--space-sm) var(--space-lg);
+    padding-top: var(--space-md);
+  }
+
+  .tab {
+    gap: var(--space-sm);
+    font-size: var(--font-size-base);
+  }
+
+  .tab .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
   min-width: 44px;
+  min-height: 44px;
   padding: 0 var(--space-md);
   border: 2px solid var(--color-primary);
   border-radius: 6px;
-  font: inherit;
   font-weight: bold;
   text-decoration: none;
-  cursor: pointer;
 }
 
 .btn:hover {
@@ -140,77 +236,89 @@ h2 {
   color: #FFFFFF;
 }
 
-main {
-  padding-top: var(--space-lg);
-  padding-bottom: var(--space-lg);
+.btn-caps {
+  text-transform: uppercase;
 }
 
-h2 {
-  margin: var(--space-heading-top) 0 var(--space-heading-bottom);
-  font-size: var(--font-size-base);
+/* ---------- Dialogs (settings and requests) ---------- */
+.dialog {
+  width: min(92vw, 560px);
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-y: auto;
 }
 
-/* Shared icon and visibility helpers */
-[hidden] {
-  display: none !important;
+.dialog-small {
+  width: min(92vw, 380px);
 }
 
-.icon {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
+.dialog::backdrop {
+  background: var(--color-overlay);
 }
 
-.icon-sm {
-  width: 15px;
-  height: 15px;
+.dialog-form {
+  margin: 0;
 }
 
-/* Selected or clicked button */
-.is-selected {
-  background: var(--color-button-active);
-  border-color: var(--color-button-active);
-  color: #FFFFFF;
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 2px solid var(--color-primary);
 }
 
-.is-selected:hover {
-  background: var(--color-button-active);
-  border-color: var(--color-button-active);
-  color: #FFFFFF;
+.dialog-head h2 {
+  color: var(--color-primary);
+  font-size: var(--font-size-heading-mobile);
 }
 
-/* Mandatory asterisk. Add it next to the label and mark the input with the required attribute. */
-.required {
-  color: var(--color-required);
-  font-weight: bold; 
+.dialog-x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: 28px;
+  line-height: 1;
 }
 
-/* Payment button */
-.btn-pay {
-  background: var(--color-success);
-  border-color: var(--color-success);
-  color: #FFFFFF;
+.dialog-body {
+  padding: var(--space-md) var(--space-lg);
 }
 
-/* "Yes" status: bold and at least 19px, so the 3.6:1 contrast meets the large-text rule */
-.status-yes {
-  padding: 2px var(--space-sm);
-  border-radius: 4px;
-  background: var(--color-success-alt);
-  color: #FFFFFF;
-  font-weight: bold;
-  font-size: 1.2rem;
+.dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
 }
 
+.dialog-center {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+/* ---------- Footer (new request and settings; requests has none) ---------- */
 .app-footer {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 1000;
-  padding: var(--space-sm) var(--space-md);
-  background: var(--color-background);
+  padding: var(--space-sm) 80px;
   border-top: 1px solid var(--color-border);
+  background: var(--color-background);
   box-shadow: 0 -1px 10px rgba(0, 0, 0, 0.3);
   color: var(--color-text-muted);
   font-size: var(--font-size-small);
@@ -233,7 +341,7 @@ h2 {
 .footer-toggle {
   position: fixed;
   right: var(--space-md);
-  bottom: calc(var(--footer-height, 90px) + var(--space-sm));
+  bottom: calc(var(--footer-height) + var(--space-sm));
   z-index: 1001;
   display: grid;
   place-items: center;
@@ -244,7 +352,6 @@ h2 {
   border-radius: 50%;
   background: var(--color-primary);
   color: #FFFFFF;
-  cursor: pointer;
 }
 
 /* When the footer is hidden, the button drops to the bottom corner */
@@ -263,82 +370,8 @@ h2 {
   transform: rotate(180deg);
 }
 
-/* Layout */
-.container-wide {
-  width: 95%;
-  max-width: none;
-  margin: 0 auto;
-  padding: 0 clamp(12px, 3vw, 48px);
-}
-
-/* Header */
-.app-header {
-  background: var(--color-background);
-  border-bottom: 2px solid var(--color-primary);
-}
-
-.app-header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm) var(--space-md);
-  padding-top: var(--space-sm);
-  padding-bottom: var(--space-sm);
-}
-
-.brand-logo {
-  width: 32px;
-  height: 32px;
-  color: var(--color-primary);
-}
-
-.btn-logout {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  padding: 0 var(--space-md);
-  background: var(--color-primary);
-  color: #FFFFFF;
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.btn-logout:hover {
-  text-decoration: none;
-  filter: brightness(0.92);
-}
-
-/* Tabs */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm) var(--space-lg);
-  padding-top: var(--space-md);
-}
-
-.tab {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: 44px;
-  color: var(--color-text);
-  font-weight: bold;
-  text-decoration: none;
-  border-bottom: 3px solid transparent;
-}
-
-.tab:hover {
-  text-decoration: none;
-  border-bottom-color: var(--color-border);
-}
-
-.tab .icon {
-  color: var(--color-primary);
-}
-
-.tab[aria-current="page"] {
-  border-bottom-color: var(--color-highlight);
+@media (max-width: 575px) {
+  .app-footer {
+    padding: var(--space-sm) 64px;
+  }
 }

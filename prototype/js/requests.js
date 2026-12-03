@@ -1,3 +1,7 @@
+// requests.js: builds the Requests table on requests.html.
+// Saved requests (from new-request.html) appear first, then the sample rows.
+// requests-store.js must load before this file.
+
 const SAMPLE_REQUESTS = [
   {
     controlNumber: '123456-0164', dateFiled: '17/11/2026', dateVerified: '17/11/2026',
@@ -19,60 +23,63 @@ const SAMPLE_REQUESTS = [
   },
 ];
 
-const STATUS_CLASSES = {
-  'For Receiving': 'label-warning',
-  'Ready for Pickup': 'label-primary',
-  'Released': 'label-success',
+// Tag color for each status
+const STATUS_TAGS = {
+  'For Receiving': 'tag-warn',
+  'For Evaluation/Processing': 'tag-info',
+  'Ready for Pickup': 'tag-blue',
+  'Released': 'tag-green',
 };
 
-function renderRow(request) {
-  const documentLines = request.documents
+function renderDocuments(documents) {
+  return documents
     .map((doc) => {
       const quantity = doc.quantity > 1 ? ` (x${doc.quantity})` : '';
-      return `<b>Document:</b> ${escapeText(doc.name)}${quantity}`;
+      return `<div><b>Document:</b> ${escapeText(doc.name)}${quantity}</div>`;
     })
-    .join('<br>');
+    .join('');
+}
 
-  const statusLabel = request.status === 'Released'
-    ? '<span class="glyphicon glyphicon-ok"></span>&nbsp;Released'
-    : escapeText(request.status);
+function renderRow(request) {
+  const statusText = request.status === 'Released' ? '✓ Released' : request.status;
+  const statusTag = STATUS_TAGS[request.status] || 'tag-grey';
 
-  const paidLabel = request.paid
-    ? '<span class="label label-success paid-label"><span class="glyphicon glyphicon-ok"></span>&nbsp;PAID</span>'
-    : '<span class="label label-warning paid-label">UNPAID</span>';
+  const paidTag = request.paid
+    ? '<span class="tag tag-green">✓ PAID</span>'
+    : '<span class="tag tag-unpaid">UNPAID</span>';
 
-  const extraActions = request.paid
-    ? '<a href="#" class="btn btn-danger btn-sm voucher-btn">Claiming Voucher</a>'
-    : '<button type="button" class="btn btn-warning btn-sm pay-btn" data-toggle="modal" data-target="#mod_instructions">Payment Options</button>' +
-      '<a href="#" class="btn btn-danger cancel-btn">Cancel</a>';
+  const actions = request.paid
+    ? '<a class="btn-small btn-danger" href="#">Claiming Voucher</a>'
+    : '<button class="btn-small btn-pay" type="button" data-open="mod_instructions">Payment Options</button>'
+      + '<a class="btn-small btn-danger" href="#">Cancel</a>';
 
   return `
-    <tr align="center">
-      <td class="text-left" data-label="Control Number">
-        ${escapeText(request.controlNumber)}<hr style="margin: 0px; border-color: gray;">
-        <b>Date Filed:</b><br>${escapeText(request.dateFiled)}<br>
-        <b>Date Verified:</b><br>${escapeText(request.dateVerified)}
+    <tr>
+      <td data-label="Control Number">
+        <span class="control-number">${escapeText(request.controlNumber)}</span>
+        <div class="dates">
+          <div><b>Date Filed:</b> ${escapeText(request.dateFiled)}</div>
+          <div><b>Date Verified:</b> ${escapeText(request.dateVerified)}</div>
+        </div>
       </td>
-      <td class="text-left" data-label="Details">
-        ${documentLines}<br>
-        <b>Clearance:</b> ${escapeText(request.clearance)}<br>
-        <b>Course:</b> ${escapeText(request.course)}<br>
-        <b>Purpose:</b> ${escapeText(request.purpose)}
+      <td data-label="Details">
+        ${renderDocuments(request.documents)}
+        <div><b>Clearance:</b> ${escapeText(request.clearance)}</div>
+        <div><b>Course:</b> ${escapeText(request.course)}</div>
+        <div><b>Purpose:</b> ${escapeText(request.purpose)}</div>
       </td>
-      <td class="text-center status" data-label="Status">
-        <span class="label ${STATUS_CLASSES[request.status] || 'label-default'}">${statusLabel}</span>
-        <button type="button" class="btn btn-default btn-xs help-btn" data-toggle="modal" data-target="#modal_clearanceFlow" title="View status flow">?</button>
+      <td data-label="Status">
+        <span class="tag ${statusTag}">${escapeText(statusText)}</span>
+        <button class="help-btn" type="button" data-open="modal_clearanceFlow" title="View status flow" aria-label="View status flow">?</button>
       </td>
-      <td class="text-center status" data-label="Tentative Release Date">
-        <div class="release-date"><p>${escapeText(request.releaseDate)}</p></div>
-        ${paidLabel}
+      <td data-label="Tentative Release Date">
+        <div class="release-date">${escapeText(request.releaseDate)}</div>
+        ${paidTag}
       </td>
-      <td class="text-center action" data-label="Action">
-        <div class="action-btns">
-          <button type="button" class="btn btn-primary btn-sm view-details" data-toggle="modal" data-target="#myModal">
-            <span class="glyphicon glyphicon-th"></span> View Details
-          </button>
-          ${extraActions}
+      <td data-label="Action">
+        <div class="actions">
+          <button class="btn-small btn-view" type="button" data-open="myModal">View Details</button>
+          ${actions}
         </div>
       </td>
     </tr>`;
@@ -80,11 +87,27 @@ function renderRow(request) {
 
 function renderRequests() {
   const tbody = document.getElementById('requestRows');
-  if (!tbody) return;
-
   const saved = loadRequests().slice().reverse(); // newest first
-  const rows = [...saved, ...SAMPLE_REQUESTS].map(renderRow).join('');
-  tbody.insertAdjacentHTML('beforeend', rows);
+  tbody.innerHTML = [...saved, ...SAMPLE_REQUESTS].map(renderRow).join('');
 }
+
+// Dialogs: any [data-open] button opens a dialog, any [data-close] button closes it.
+// Event delegation, so it also works for the rows added above.
+document.addEventListener('click', (event) => {
+  const opener = event.target.closest('[data-open]');
+  if (opener) {
+    document.getElementById(opener.dataset.open).showModal();
+    return;
+  }
+  const closer = event.target.closest('[data-close]');
+  if (closer) closer.closest('dialog').close();
+});
+
+// Clicking the dimmed area outside a dialog closes it
+document.querySelectorAll('dialog').forEach((dialog) => {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
 
 renderRequests();

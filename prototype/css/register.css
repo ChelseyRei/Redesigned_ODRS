@@ -581,3 +581,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--maroon); }
   -webkit-mask: url("../assets/icons/register-icon.svg") no-repeat center / contain;
   mask: url("../assets/icons/register-icon.svg") no-repeat center / contain;
 }
+
+.title svg.reg-svg {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  color: var(--maroon);
+}

@@ -10,27 +10,37 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.2.0/js/bootstrap.min.js" defer></script>
     <link href="./css/requests.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/header.css">
 </head>
 <body>
 
-<header>
-    <nav class="navbar navbar-default navbar-fixed-top" role="navigation" style="border-bottom: solid 2px #808080; box-shadow: 1px 1px 5px">
-        <div class="container">
-            <div class="container-fluid">
-                <div class="navbar-header">
-                    <a class="navbar-brand" href="index.html">
-                        <span class="logo-icon" role="img"></span>
-                        <span>Online Document Request</span>
-                    </a>
-                </div>
-                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                    <li><a href="index.html" class="btn btn-danger navbar-btn">
-                        <span class="logout-icon"></span>
-                        Logout</a></li>
-                </div>
-            </div>
-        </div>
-    </nav>
+<header class="app-header">
+  <a class="app-brand" href="index.html">
+    <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="app-logo-holes">
+          <rect width="24" height="24" fill="#fff"/>
+          <path d="M13.9 1.6V6.2Q13.9 7.1 14.8 7.1H19.2Q19.8 7.1 19.4 6.6L14.5 1.7Q13.9 1.1 13.9 1.6Z" fill="#000"/>
+          <rect x="6" y="10.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="13.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="16.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+          <rect x="6" y="19.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+        </mask>
+      </defs>
+      <path mask="url(#app-logo-holes)" fill="currentColor" d="M13.2 0L19.4 4.5Q21 5.8 21 7.8V22Q21 24 19 24H5Q3 24 3 22V2Q3 0 5 0Z"/>
+    </svg>
+    <span>Online Document Request System</span>
+  </a>
+
+    <div class="header-actions">
+        <a class="btn-logout" href="index.html">
+            <svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 3.7V1.2H1.2V22.8H14.5V20.3"/>
+            <path d="M6.2 12H22.8M18.1 7.3L22.8 12L18.1 16.9"/>
+            </svg>
+            <span>Log out</span>
+        </a>
+    </div>
 </header>
 
 <div class="body" id="body">

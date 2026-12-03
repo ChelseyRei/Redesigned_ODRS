@@ -73,7 +73,8 @@ $$('#v-register input, #v-register select, #v-register textarea').forEach((field
   field.addEventListener('input', () => field.classList.remove('bad'));
 });
 
-$('#submit').addEventListener('click', () => {
+// Create account: check the form, save the account, then open the login pop-up
+$('#submit').addEventListener('click', async () => {
   let valid = true;
 
   // Required fields must not be empty
@@ -83,7 +84,6 @@ $('#submit').addEventListener('click', () => {
     if (empty) valid = false;
   });
 
-  // Emails and passwords must match, and passwords need 8 characters
   const email = $('#email');
   const email2 = $('#email2');
   const pw = $('#pw');
@@ -101,9 +101,21 @@ $('#submit').addEventListener('click', () => {
     toast('Please tick all three confirmation boxes.', 'var(--red)');
   }
 
-  if (valid) {
-    toast('Account created!');
-    // Send the new user to the login pop-up
-    setTimeout(() => { window.location.hash = 'login'; }, 1200);
+  if (!valid) return;
+
+  // One account per email
+  if (findAccount(email.value)) {
+    email.classList.add('bad');
+    toast('An account with this email already exists. Use Login instead.', 'var(--red)');
+    return;
   }
+
+  const passwordHash = await hashPassword(pw.value);
+  saveAccount(email.value, passwordHash, {
+    firstName: $('#fn').value.trim(),
+    lastName: $('#ln').value.trim(),
+  });
+
+  toast('Account created!');
+  setTimeout(() => { window.location.hash = 'login'; }, 1200);
 });

@@ -1343,3 +1343,17 @@ details[open] > .odrs-summary .odrs-summary-caret {
         margin-bottom: 8px;
     }
 }
+
+.logo-svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+}
+
+@media (max-width: 767px) {
+    .logo-svg {
+        width: 20px;
+        height: 20px;
+    }
+}

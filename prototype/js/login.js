@@ -102,19 +102,5 @@
     route();
   }
 
-  fetch('components/login-modal.html')
-    .then(function (response) {
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      return response.text();
-    })
-    .then(function (html) {
-      var slot = document.createElement('div');
-      slot.id = 'modal-slot';
-      slot.innerHTML = html;
-      document.body.appendChild(slot);
-      init();
-    })
-    .catch(function (error) {
-      console.warn('Login modal could not load:', error);
-    });
-})();
+  if ($('#modal')) init();
+  })();

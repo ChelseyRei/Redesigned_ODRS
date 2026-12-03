@@ -200,3 +200,12 @@
   border-radius: 8px;
   font-weight: 600;
 }
+
+#modal .modal {
+  display: block;
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  overflow: hidden;
+  outline: 0;
+}

@@ -195,7 +195,35 @@
 
     <div class="toast" id="toast"></div>
     <script src="js/accounts.js"></script>
-    <script src="js/register.js"></script>
+    <!-- Login pop-up -->
+<div id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="hd">
+      <h2 id="login-title">Login</h2>
+      <button type="button" class="x" id="close" aria-label="Close">&times;</button>
+    </div>
+    <div class="bd">
+      <div class="fld">
+        <label class="l" for="lu">Username: (Email)</label>
+        <input id="lu" type="email" placeholder="user@gmail.com" autocomplete="username">
+      </div>
+      <div class="fld">
+        <label class="l" for="lp">Password:</label>
+        <div class="pw">
+          <input id="lp" type="password" placeholder="Password" autocomplete="current-password">
+          <button type="button" data-show="lp" aria-label="Show password"></button>
+        </div>
+        <span class="forgot">I forgot my username/password</span>
+      </div>
+      <p class="terms">By using this service, you understood and agree to the PUP Online Services
+        <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> and
+        <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a>.</p>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn red" id="dologin">Login</button>
+    </div>
+  </div>
+</div>
     <script src="js/login.js"></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">

@@ -105,11 +105,19 @@ $(function () {
             updateHomeFooterByScroll();
         });
 
-        $('#registrar-toggle-btn').on('click', function () {
+        $('#registrar-toggle-btn')
+        .off('click.registrarToggle')
+        .on('click.registrarToggle', function () {
             var $btn = $(this);
-            var nextExpanded = $btn.attr('aria-expanded') !== 'true';
-            $btn.attr('aria-expanded', nextExpanded);
-            $('#registrar-list').stop(true, true).slideToggle(180);
+            var $list = $('#registrar-list');
+
+            if ($list.is(':visible')) {
+                $list.stop(true, true).slideUp(180);
+                $btn.attr('aria-expanded', 'false');
+            } else {
+                $list.stop(true, true).slideDown(180);
+                $btn.attr('aria-expanded', 'true');
+            }
         });
 
         $('.registrar-link').on('click', function () {

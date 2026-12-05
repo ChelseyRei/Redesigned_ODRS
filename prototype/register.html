@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PUP ODRS – Register</title>
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/login-modal.css">
+    <link rel="stylesheet" href="css/header.css">
+    <script src="js/accounts.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/register.js" defer></script>
+    <script src="js/login.js" defer></script>
+</head>
+
+<body>
+    <header class="app-header">
+        <a class="app-brand" href="index.html">
+            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <defs>
+                <mask id="app-logo-holes">
+                <rect width="24" height="24" fill="#fff"/>
+                <path d="M13.9 1.6V6.2Q13.9 7.1 14.8 7.1H19.2Q19.8 7.1 19.4 6.6L14.5 1.7Q13.9 1.1 13.9 1.6Z" fill="#000"/>
+                <rect x="6" y="10.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+                <rect x="6" y="13.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+                <rect x="6" y="16.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+                <rect x="6" y="19.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+                </mask>
+            </defs>
+            <path mask="url(#app-logo-holes)" fill="currentColor" d="M13.2 0L19.4 4.5Q21 5.8 21 7.8V22Q21 24 19 24H5Q3 24 3 22V2Q3 0 5 0Z"/>
+            </svg>
+            <span>Online Document Request System</span>
+        </a>
+
+    </header>
+
+    <main id="v-register">
+        <p style="margin:0">Use the form below to create a new account.</p>
+        <div class="title"><svg class="reg-svg" aria-hidden="true" focusable="false"><use href="#icon-register"/></svg>Register</div>
+        <div class="notice">For <b>Bachelor’s Degree</b> Students/Graduates of PUP Main Campus Only.</div>
+        <div class="cols">
+            <section class="card">
+                <h3>Account Information</h3>
+                <div class="in">
+                    <div class="fld"><label class="l" for="email">Email Address:<span class="req">*</span></label><input id="email" type="email"
+                            placeholder="Email" data-req>
+                        <div class="err">Enter a valid email address. Do not use another PUP student’s email.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="email2">Confirm Email:<span class="req">*</span></label><input id="email2"
+                            type="email" placeholder="Repeat Email" data-req>
+                        <div class="err">Emails do not match.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="pw">Password:<span class="req">*</span></label>
+                        <div class="pw"><input id="pw" type="password" placeholder="Password" data-req><button
+                                type="button" data-show="pw"></button></div>
+                        <div class="err">Use at least 8 characters.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="pw2">Confirm Password:<span class="req">*</span></label>
+                        <div class="pw"><input id="pw2" type="password" placeholder="Repeat Password" data-req><button
+                                type="button" data-show="pw2"></button></div>
+                        <div class="err">Passwords do not match.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="mob">Mobile Number:<span class="req">*</span></label><input id="mob" type="tel"
+                            placeholder="09XX XXX XXXX" data-req>
+                        <div class="err">Enter your mobile number.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="tel">Phone Number:</label><input id="tel" type="tel"
+                            placeholder="Phone Number"></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>Personal Information</h3>
+                <div class="in">
+                    <div class="fld"><label class="l" for="ln">Last Name:<span class="req">*</span><small>(while in PUP)</small></label><input
+                            id="ln" type="text" placeholder="Last Name (while in PUP)" data-req>
+                        <div class="err">Required.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="fn">First Name:<span class="req">*</span></label><input
+                            id="fn" type="text" placeholder="First Name" data-req>
+                        <div class="err">Required.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="mn">Middle Name:<small>(while in PUP)</small></label><input
+                            id="mn" type="text" placeholder="Middle Name (while in PUP)" data-req>
+                        <div class="err">Required unless you have no middle name.</div><label class="mid"><input
+                                type="checkbox" id="nomid"> I don’t have a middle name</label>
+                    </div>
+                    <div class="fld"><label class="l">Date of Birth:<span class="req">*</span></label>
+                        <div class="row3"><select id="mo" data-req>
+                                <option value="">Month</option>
+                            </select><select id="dy" data-req>
+                                <option value="">Day</option>
+                            </select><select id="yr" data-req>
+                                <option value="">Year</option>
+                            </select></div>
+                        <div class="err">Select your complete birth date.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="addr">Permanent Address:<span class="req">*</span></label><textarea id="addr" rows="3"
+                            placeholder="Permanent Address" data-req></textarea>
+                        <div class="err">Required.</div><small style="color:var(--muted);font-size:11px">No. | Street |
+                            Barangay | City/Town | Zip Code</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h3>Educational Information</h3>
+                <div class="in">
+                    <div class="sub">Registrar:<span class="req">*</span></div>
+                    <div class="opts">
+                        <label><input type="radio" name="reg" checked> <span>Bachelor’s Degree / Undergrad Courses
+                                <small>(Traditional &amp; non-iTech)</small></span></label>
+                        <label><input type="radio" name="reg"> <span>Open University <small>(register at
+                                    odrs.pup.edu.ph/openu)</small></span></label>
+                        <label><input type="radio" name="reg"> <span>Graduate School <small>(request to your registrar
+                                    manually)</small></span></label>
+                        <label><input type="radio" name="reg"> <span>iTech <small>(request to your registrar
+                                    manually)</small></span></label>
+                        <label><input type="radio" name="reg"> <span>College of Law <small>(request to your registrar
+                                    manually)</small></span></label>
+                    </div>
+                    <hr>
+                    <div class="sub">Program Status:<span class="req">*</span></div>
+                    <div class="opts" style="grid-template-columns:1fr 1fr"><label><input type="radio" name="ps"
+                                value="g" checked> <span>Graduated <small>(finished
+                                    degree)</small></span></label><label><input type="radio" name="ps" value="n">
+                            <span>Not Graduate <small>(unfinished)</small></span></label></div>
+                    <div id="gradbox">
+                        <div class="row2">
+                            <div class="fld"><label class="l">Program when Graduated:<span class="req">*</span></label><select id="pg" data-req>
+                                    <option value="">-Select Program-</option>
+                                </select>
+                                <div class="err">Required.</div>
+                            </div>
+                            <div class="fld"><label class="l">Year Graduated:<span class="req">*</span></label><select id="yg" data-req>
+                                    <option value="">Year</option>
+                                </select>
+                                <div class="err">Required.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row2">
+                        <div class="fld"><label class="l">Year Admitted in PUP:<span class="req">*</span></label><select id="ya" data-req>
+                                <option value="">Year</option>
+                            </select>
+                            <div class="err">Required.</div>
+                        </div>
+                        <div class="fld"><label class="l">Admitted as:<span class="req">*</span></label>
+                            <div class="opts" style="margin:6px 0 0"><label><input type="radio" name="adm" checked>
+                                    Freshman</label><label><input type="radio" name="adm"> Transferee</label></div>
+                        </div>
+                    </div>
+                    <div class="fld"><label class="l">Program when Admitted:<span class="req">*</span></label><select id="pa" data-req>
+                            <option value="">-Select Program-</option>
+                        </select>
+                        <div class="err">Required.</div>
+                    </div>
+                    <div class="fld"><label class="l" for="sn">Student Number:<span class="req">*</span></label><input id="sn" type="text"
+                            placeholder="e.g. 2025-00000-MN-0" data-req>
+                        <div class="err">Required.</div>
+                    </div>
+                    <div class="row2" style="grid-template-columns:1.6fr 1fr">
+                        <div class="fld"><label class="l">High School graduated from:<span class="req">*</span></label><input id="hs" type="text"
+                                placeholder="High School" data-req>
+                            <div class="err">Required.</div>
+                        </div>
+                        <div class="fld"><label class="l">Year:<span class="req">*</span></label><select id="hy" data-req>
+                                <option value="">-Year-</option>
+                            </select>
+                            <div class="err">Required.</div>
+                        </div>
+                    </div>
+                    <div class="row2" style="grid-template-columns:1.6fr 1fr">
+                        <div class="fld" style="margin:0"><label class="l">Elementary graduated from:<span class="req">*</span></label><input
+                                id="el" type="text" placeholder="Elementary" data-req>
+                            <div class="err">Required.</div>
+                        </div>
+                        <div class="fld" style="margin:0"><label class="l">Year:<span class="req">*</span></label><select id="ey" data-req>
+                                <option value="">-Year-</option>
+                            </select>
+                            <div class="err">Required.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="checks">
+            <label><input type="checkbox" id="c1"> <b>I’m a student/graduate of PUP Main Campus</b></label>
+            <label><input type="checkbox" id="c2"> <span><b>Please check if this is your first and only ODRS
+                        account.</b> Otherwise, <a class="link" href="#login">CLICK HERE</a> to recover your
+                    account.</span></label>
+            <label><input type="checkbox" id="c3"> <span><b>By using this service, you understood and agree to the PUP
+                        Online Services <a class="link" href="#register">Terms of Use</a> and <a class="link"
+                            href="#register">Privacy Statement</a></b></span></label>
+        </div>
+        <button class="btn green" id="submit" type="button">SUBMIT</button>
+    </main>
+
+    <!-- Footer -->
+<footer class="site-footer">
+  <p>© 2026 Polytechnic University of the Philippines | <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> | <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a></p>
+  <p>Contact us at: <a href="tel:5335-1787">5335-1787</a> local 285, 238, 389, 293, 740 · Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</p>
+</footer>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Login pop-up -->
+<div id="modal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="hd">
+      <h2 id="login-title">Login</h2>
+      <button type="button" class="x" id="close" aria-label="Close">&times;</button>
+    </div>
+    <div class="bd">
+      <div class="fld">
+        <label class="l" for="lu">Username: (Email)</label>
+        <input id="lu" type="email" placeholder="user@gmail.com" autocomplete="username">
+      </div>
+      <div class="fld">
+        <label class="l" for="lp">Password:</label>
+        <div class="pw">
+          <input id="lp" type="password" placeholder="Password" autocomplete="current-password">
+          <button type="button" data-show="lp" aria-label="Show password"></button>
+        </div>
+        <span class="forgot">I forgot my username/password</span>
+      </div>
+      <p class="terms">By using this service, you understood and agree to the PUP Online Services
+        <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> and
+        <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a>.</p>
+    </div>
+    <div class="ft">
+      <button type="button" class="btn red" id="dologin">Login</button>
+    </div>
+  </div>
+</div>
+   
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id="logo-holes">
+      <rect width="24" height="24" fill="#fff"/>
+      <path d="M13.9 1.6V6.2Q13.9 7.1 14.8 7.1H19.2Q19.8 7.1 19.4 6.6L14.5 1.7Q13.9 1.1 13.9 1.6Z" fill="#000"/>
+      <rect x="6" y="10.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+      <rect x="6" y="13.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+      <rect x="6" y="16.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+      <rect x="6" y="19.15" width="12" height="1.5" rx="0.75" fill="#000"/>
+    </mask>
+  </defs>
+  <symbol id="icon-logo" viewBox="0 0 24 24" fill="currentColor">
+    <path mask="url(#logo-holes)" d="M13.2 0L19.4 4.5Q21 5.8 21 7.8V22Q21 24 19 24H5Q3 24 3 22V2Q3 0 5 0Z"/>
+  </symbol>
+  <symbol id="icon-register" viewBox="8 16 496 496">
+    <path d="M278 69H54A22 22 0 0 0 32 91V465A22 22 0 0 0 54 487H427A22 22 0 0 0 449 465V240" fill="none" stroke="currentColor" stroke-width="38"/>
+    <g transform="translate(301.5 218.5) rotate(-45)" fill="currentColor">
+      <path d="M-193 0L-136.5-56.5H136.5V56.5H-136.5Z"/>
+      <path d="M176.8-56.5H212A20 20 0 0 1 232-36.5V36.5A20 20 0 0 1 212 56.5H176.8Z"/>
+    </g>
+  </symbol>
+</svg>
+</body>
+</html>

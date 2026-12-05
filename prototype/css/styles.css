@@ -1,0 +1,316 @@
+:root {
+  /* Brand colors */
+  --color-primary: #800000;          /* PUP maroon */
+  --color-highlight: #FEDD0B;        /* yellow: selected tab, hover, advisories */
+  --color-filter-bg: #FFFAC5;        /* filter menu */
+  --color-success: #126C25;          /* totals and payment */
+  --color-success-alt: #279A40;      /* "Yes", PAID, Released */
+  --color-button-active: #AE3838;    /* clicked or selected button */
+  --color-required: #E50000;         /* mandatory asterisk */
+
+  /* Neutrals */
+  --color-text: #333333;
+  --color-text-muted: #595959;
+  --color-background: #FFFFFF;
+  --color-surface: #D9D9D9;
+  --color-border: #767676;
+  --color-label: #BCBCBC;            /* grey field labels */
+  --color-soft-bg: #F5F5F5;          /* page card */
+  --color-input-bg: #FDE3E3;         /* pink fields */
+  --color-overlay: rgba(128, 0, 0, 0.5);
+
+  /* Type */
+  --font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-size-base: 16px;
+  --font-size-small: 14px;
+  --font-size-heading: 30px;
+  --font-size-heading-mobile: 24px;
+  --line-height: 1.5;
+
+  /* Spacing */
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+
+  /* Footer height. app.js measures the footer and updates this value. */
+  --footer-height: 90px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 var(--space-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.skip-link:focus {
+  left: var(--space-md);
+  top: var(--space-md);
+}
+
+.required {
+  color: var(--color-required);
+  font-weight: bold;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.icon-sm {
+  width: 15px;
+  height: 15px;
+}
+
+/* ---------- Layout (the same on every logged-in page) ---------- */
+.container-wide {
+  width: 95%;
+  margin: 0 auto;
+}
+
+/* The grey card that holds each page's content */
+.page-card {
+  padding: var(--space-md);
+  padding-bottom: var(--space-lg);
+  background: var(--color-soft-bg);
+}
+
+/* Page title bar */
+.page-bar {
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: var(--font-size-base);
+  font-weight: bold;
+}
+
+/* Tables scroll sideways on small screens instead of squeezing */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--space-md);
+  padding-top: var(--space-sm);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.tab:hover {
+  text-decoration: none;
+  border-bottom-color: var(--color-border);
+}
+
+.tab .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
+}
+
+.tab[aria-current="page"] {
+  border-bottom-color: var(--color-highlight);
+}
+
+@media (min-width: 576px) {
+  .tabs {
+    justify-content: flex-start;
+    gap: var(--space-sm) var(--space-lg);
+    padding-top: var(--space-md);
+  }
+
+  .tab {
+    gap: var(--space-sm);
+    font-size: var(--font-size-base);
+  }
+
+  .tab .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 2px solid var(--color-primary);
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  text-decoration: none;
+  filter: brightness(0.92);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-caps {
+  text-transform: uppercase;
+}
+
+/* ---------- Dialogs (settings and requests) ---------- */
+.dialog {
+  width: min(92vw, 560px);
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-y: auto;
+}
+
+.dialog-small {
+  width: min(92vw, 380px);
+}
+
+.dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.dialog-form {
+  margin: 0;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.dialog-head h2 {
+  color: var(--color-primary);
+  font-size: var(--font-size-heading-mobile);
+}
+
+.dialog-x {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.dialog-body {
+  padding: var(--space-md) var(--space-lg);
+}
+
+.dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.dialog-center {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-lg);
+}
+
+main {
+  flex: 1 0 auto;
+}

@@ -1,0 +1,158 @@
+:root {
+  --color-primary: #800000;
+  --color-highlight: #FEDD0B;
+
+  --header-padding-y: 8px;
+  --header-padding-x: 20px;
+  --header-gap: 10px;
+  --header-title-size: 20px;
+  --header-logo-size: 28px;
+  --header-button-height: 38px;
+  --header-button-font: 14px;
+  --header-icon-size: 16px;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--header-gap);
+  padding: var(--header-padding-y) var(--header-padding-x);
+  background: #FFFFFF;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.app-brand,
+.app-brand:hover,
+.app-brand:focus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: #666666;
+  font-size: var(--header-title-size);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.app-logo {
+  width: var(--header-logo-size);
+  height: var(--header-logo-size);
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.app-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.app-header .btn-logout,
+.app-header .btn-logout:hover,
+.app-header .btn-logout:focus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--header-button-height);
+  padding: 0 12px;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border: 2px solid var(--color-highlight);
+  border-radius: 8px;
+  font-size: var(--header-button-font);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.app-header .btn-logout:hover {
+  filter: brightness(0.92);
+}
+
+.app-icon {
+  width: var(--header-icon-size);
+  height: var(--header-icon-size);
+  flex-shrink: 0;
+}
+
+@media (min-width: 576px) {
+  .app-header--fixed {
+    padding: 8px 20px;
+    gap: 10px;
+  }
+
+  .app-header--fixed .app-brand,
+  .app-header--fixed .app-brand:hover,
+  .app-header--fixed .app-brand:focus {
+    font-size: 20px;
+  }
+
+  .app-header--fixed .app-logo {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Phones: every header shrinks to fit, including the fixed one */
+@media (max-width: 575px) {
+  .app-header {
+    padding: 6px 12px;
+  }
+
+  .app-brand,
+  .app-brand:hover,
+  .app-brand:focus {
+    font-size: 15px;
+    gap: 6px;
+  }
+
+  .app-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .app-header .btn-logout,
+  .app-header .btn-logout:hover,
+  .app-header .btn-logout:focus {
+    min-height: 34px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .app-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 16px 80px;
+  border-top: 1px solid #767676;
+  background: #FFFFFF;
+  color: #595959;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a {
+  color: var(--color-primary, #800000);
+}
+
+@media (max-width: 575px) {
+  .site-footer {
+    padding: 14px 56px;
+    font-size: 12px;
+  }
+}

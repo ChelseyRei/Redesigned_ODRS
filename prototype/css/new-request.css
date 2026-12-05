@@ -1,0 +1,460 @@
+/* ==========================================================
+   NEW REQUEST PAGE 
+   Layout, tabs, title bar, and footer: styles.css
+   Header: header.css
+   ========================================================== */
+
+/* ---------- Field rows ---------- */
+.wide-field {
+  display: grid;
+  grid-template-columns: minmax(175px, 205px) minmax(0, 1fr) 78px;
+  gap: 5px;
+  align-items: stretch;
+  min-height: 42px;
+  margin-bottom: 10px;
+}
+
+.field-label,
+.field-group label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 4px 0 0 4px;
+  background: var(--color-label);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.field-label b,
+.field-group b,
+.document-section h2 b {
+  color: var(--color-required);
+}
+
+select {
+  min-width: 0;
+  padding: 7px 10px;
+  border: 0;
+  background: var(--color-input-bg);
+  color: #444444;
+  font-weight: 600;
+  outline-color: var(--color-highlight);
+}
+
+.wide-field select {
+  width: 100%;
+  border-radius: 0 4px 4px 0;
+  text-align: center;
+}
+
+.update-button {
+  min-width: 0;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-label);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* ---------- Rows with three fields ---------- */
+.three-column {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.field-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 35%);
+  align-items: stretch;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.field-group select {
+  width: 100%;
+  padding: 7px 6px;
+  border-radius: 0 4px 4px 0;
+}
+
+.last-term-row {
+  margin-top: 10px;
+}
+
+.last-term-row .field-group:first-child {
+  grid-template-columns: 65px minmax(0, 1fr) minmax(130px, 35%);
+}
+
+.last-term-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 4px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.purpose-group {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 35%);
+}
+
+.other-purpose {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 34px;
+  margin-top: 7px;
+  padding: 7px 10px;
+  border: 1px solid #333333;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+/* ---------- Document list ---------- */
+.document-section {
+  margin-top: 18px;
+}
+
+.document-section h2 {
+  margin-bottom: 9px;
+  color: #777777;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.document-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: min(32%, 340px);
+  min-width: 170px;
+  margin-top: 5px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #FFFFFF;
+  text-transform: uppercase;
+}
+
+.search-box input::placeholder {
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+.show-all-button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Clicked (selected) Show all Documents button */
+.show-all-button.selected {
+  background: var(--color-button-active);
+}
+
+.filter-wrap {
+  position: relative;
+}
+
+.filter-button {
+  margin-top: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 26px;
+  transform: scaleX(0.85);
+}
+
+.filter-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  width: 205px;
+  border: 1px solid #9B6B00;
+  background: var(--color-filter-bg);
+  box-shadow: 0 3px 7px #0002;
+}
+
+.filter-menu button {
+  display: block;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-bottom: 1px solid #B58B37;
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+}
+
+.filter-menu button:hover,
+.filter-menu button.selected {
+  background: var(--color-highlight);
+}
+
+.documents-table {
+  width: 100%;
+  min-width: 620px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: #FFFFFF;
+}
+
+.documents-table th,
+.documents-table td {
+  padding: 7px 5px;
+  border: 1px solid #222222;
+  text-align: left;
+}
+
+.documents-table th {
+  background: var(--color-surface);
+  font-weight: 700;
+}
+
+.documents-table th:not(:first-child),
+.documents-table td:not(:first-child) {
+  text-align: center;
+}
+
+.documents-table .empty-row td {
+  padding: 16px;
+  color: #777777;
+  text-align: center;
+}
+
+.document-choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.document-choice input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--color-primary);
+}
+
+.quantity-input {
+  width: 55px;
+  padding: 4px;
+  border: 1px solid #AAAAAA;
+  border-radius: 3px;
+  text-align: center;
+}
+
+/* ---------- Totals ---------- */
+.totals {
+  width: min(310px, 100%);
+  margin: 55px 0 12px auto;
+}
+
+.total-line {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.total-line label {
+  font-weight: 700;
+  text-align: right;
+}
+
+.total-line small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.total-line output {
+  display: block;
+  min-height: 38px;
+  padding: 10px 8px;
+  border-radius: 4px;
+  background: var(--color-success);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.grand-total label {
+  font-size: 16px;
+}
+
+/* ---------- Submit ---------- */
+.submission-area {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #DDDDDD;
+  font-size: 13px;
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.check-row input {
+  margin-top: 2px;
+  accent-color: var(--color-primary);
+}
+
+.check-row a {
+  color: #263C76;
+}
+
+.submit-button {
+  justify-self: end;
+  min-width: 150px;
+  padding: 10px 20px;
+  border: 1px solid #A77C00;
+  border-radius: 4px;
+  background: var(--color-highlight);
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  max-width: min(400px, calc(100vw - 40px));
+  padding: 12px 16px;
+  border-radius: 5px;
+  background: #242424;
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px #0003;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.field-group select,
+.wide-field select {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* ---------- Tablet (601px to 1000px): two columns ---------- */
+@media (max-width: 1000px) {
+  .wide-field {
+    grid-template-columns: 175px minmax(0, 1fr) 76px;
+  }
+
+  .three-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phone (600px and below): everything stacks ---------- */
+@media (max-width: 600px) {
+  .wide-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .field-label {
+    min-height: 38px;
+    border-radius: 4px;
+  }
+
+  .wide-field select {
+    min-height: 40px;
+    border-radius: 4px;
+    text-align: left;
+  }
+
+  .update-button {
+    min-height: 36px;
+    margin-top: 1px;
+  }
+
+  .three-column {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .field-group {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, 40%);
+  }
+
+  .last-term-row .field-group:first-child {
+    grid-template-columns: 65px minmax(0, 1fr) minmax(130px, 40%);
+  }
+
+  .purpose-group {
+    grid-template-columns: minmax(0, 1fr) minmax(140px, 45%);
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .show-all-button {
+    flex: 1;
+  }
+
+  .filter-menu {
+    right: 0;
+    left: auto;
+  }
+
+  .totals {
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  .total-line {
+    grid-template-columns: 1fr 125px;
+  }
+
+  .submission-area {
+    font-size: 12px;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+}

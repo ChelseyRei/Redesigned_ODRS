@@ -1,14 +1,10 @@
-// requests.js: builds the Requests table on requests.html.
-// Saved requests (from new-request.html) appear first, then the sample rows.
-// requests-store.js must load before this file.
-
 const SAMPLE_REQUESTS = [];
 
-// Tag color for each status
 const STATUS_TAGS = {
   'For Receiving': 'tag-warn',
   'For Evaluation/Processing': 'tag-info',
   'Ready for Pickup': 'tag-blue',
+  
   'Released': 'tag-green',
 };
 

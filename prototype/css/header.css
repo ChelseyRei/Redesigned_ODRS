@@ -81,9 +81,6 @@
   flex-shrink: 0;
 }
 
-/* REGISTER PAGE ONLY: fixed desktop size.
-   These numbers do not read the SIZES block, so changing that block
-   leaves register.html unchanged. Used when the header has class app-header--fixed. */
 @media (min-width: 576px) {
   .app-header--fixed {
     padding: 8px 20px;
@@ -133,11 +130,6 @@
     height: 14px;
   }
 }
-
-/* ==========================================================
-   FOOTER: every page. It sits at the end of the content and scrolls with the page.
-   Side padding keeps the text clear of the accessibility button (bottom left).
-   ========================================================== */
 
 .site-footer {
   margin-top: auto;

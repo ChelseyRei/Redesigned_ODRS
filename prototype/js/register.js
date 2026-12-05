@@ -1,14 +1,10 @@
-// register.js: the registration form on register.html
-// accounts.js must load before this file. login.js handles the login pop-up.
-
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
-// ---------- 1. Fill the dropdowns ----------
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
   'July', 'August', 'September', 'October', 'November', 'December'];
 
-// Sample list. Replace with the full program list when it is ready.
 const PROGRAMS = ['BS Computer Science', 'BS Information Technology', 'BS Accountancy',
   'BS Business Administration', 'BS Education', 'BS Engineering', 'BA Communication'];
 

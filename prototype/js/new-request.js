@@ -699,13 +699,11 @@ document.getElementById('requestForm').addEventListener('submit', (event) => {
 	window.location.href = 'requests.html';
 });
 
-// Called by the Update buttons in new-request.html
 function enableFunction(select) {
 	select.disabled = false;
 	select.focus();
 }
 
-// Called when Purpose of Request changes: the text box appears only for "Other"
 function OtherTagEnable(value) {
 	const otherInput = document.getElementById("otherPurpose");
 	otherInput.hidden = value !== "Other";

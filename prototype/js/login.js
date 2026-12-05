@@ -1,5 +1,3 @@
-// login.js: the login pop-up on home.html and register.html
-// accounts.js must load before this file.
 (function () {
   var $ = function (selector) { return document.querySelector(selector); };
   var $$ = function (selector) { return Array.prototype.slice.call(document.querySelectorAll(selector)); };
@@ -57,7 +55,6 @@
     var account = findAccount(email);
     var passwordHash = await hashPassword(password);
 
-    // One message for both cases, so the form doesn't reveal which emails are registered
     if (!account || account.passwordHash !== passwordHash) {
       passwordField.classList.add('bad');
       showToast('Wrong email or password, or no account yet. Please register first.', true);
@@ -70,7 +67,7 @@
   }
 
   function init() {
-    // Eye icon: show or hide the password
+    
     $$('#modal [data-show]').forEach(function (eye) {
       eye.setAttribute('aria-label', 'Show password');
       eye.addEventListener('click', function () {

@@ -1,10 +1,6 @@
-// settings.js: the Account Settings page (settings.html)
-// accounts.js must load before this file. app.js handles the logo and log out.
-
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
-// Text shown for the radio values
 const DISPLAY_TEXT = {
   status: { undergraduate: 'Undergrad', graduate: 'Graduate' },
   admittedAs: { freshman: 'New Freshman', transferee: 'Transferee' },
@@ -22,7 +18,7 @@ $$('#main [data-show]').forEach((button) => {
   });
 });
 
-// ---------- 3. Messages and field highlights ----------
+// ---------- Messages and field highlights ----------
 function toast(message, background = 'var(--green-d)') {
   const el = $('#toast');
   el.textContent = message;
@@ -56,7 +52,7 @@ document.getElementById('ed-course').innerHTML =
   '<option value="">SELECT</option>' + PROGRAMS.map((program) => `<option>${program}</option>`).join('');
 
 // ---------- Graduate fields ----------
-// Dialog: course and year graduated show only when Status is Graduate
+// Dialog
 function syncGraduateFields() {
   const checked = document.querySelector('input[name="status"]:checked');
   const isGraduate = checked !== null && checked.value === 'graduate';
@@ -72,7 +68,6 @@ document.querySelectorAll('input[name="status"]').forEach((input) => {
   input.addEventListener('change', syncGraduateFields);
 });
 
-// Page: the Program Graduated and Year Graduated rows show only for graduates
 function showGraduateRows(isGraduate) {
   document.querySelectorAll('[data-graduate-row]').forEach((row) => {
     row.hidden = !isGraduate;
@@ -280,6 +275,5 @@ confirmDialog.addEventListener('close', () => {
   }
 });
 
-// ---------- Start ----------
 renderProfile(getCurrentProfile());
 syncGraduateFields();

@@ -1,7 +1,3 @@
-// reminder TO_DO:
-// requests-store.js: saves requests submitted on new-request.html so requests.html can show them.
-// Loaded before new-request.js and requests.js. Saved in this browser only.
-
 const REQUESTS_KEY = 'odrsRequests';
 
 function loadRequests() {

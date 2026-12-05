@@ -1,8 +1,3 @@
-// accounts.js: prototype accounts and the login session, saved in this browser only.
-// Passwords are stored as SHA-256 hashes, never as plain text.
-// A real system keeps accounts on a server. This is for the prototype only.
-// Loaded first on every page.
-
 const ACCOUNTS_KEY = 'odrsAccounts';
 const SESSION_KEY = 'odrsSession';
 
@@ -34,7 +29,6 @@ function findAccount(email) {
   return readAccounts()[normalizeEmail(email)] || null;
 }
 
-// Create or replace an account. profile holds the registration form values.
 function saveAccount(email, passwordHash, profile) {
   const accounts = readAccounts();
   accounts[normalizeEmail(email)] = { passwordHash, profile };
@@ -52,7 +46,6 @@ function clearSession() {
   localStorage.removeItem(SESSION_KEY);
 }
 
-// Email of the logged-in account, or null when nobody is logged in
 function getSessionEmail() {
   try {
     const session = JSON.parse(localStorage.getItem(SESSION_KEY));
@@ -62,7 +55,6 @@ function getSessionEmail() {
   }
 }
 
-// Profile of the logged-in account, or null
 function getCurrentProfile() {
   const email = getSessionEmail();
   if (!email) return null;
@@ -70,8 +62,6 @@ function getCurrentProfile() {
   return account ? account.profile : null;
 }
 
-// Merge changes into the logged-in account's profile.
-// Returns false when nobody is logged in or the browser cannot save.
 function updateCurrentProfile(changes) {
   const email = getSessionEmail();
   const accounts = readAccounts();

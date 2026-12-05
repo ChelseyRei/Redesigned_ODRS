@@ -21,4 +21,4 @@ Severity scale (rate each issue after the group discusses it):
 
 ## Summary
 
-Include a short paragraph here after the team agrees on severity. Note which issues the team considers most serious and why. Jonathan, the persona, is most affected by issues 5, 6, and 8.
+This include a short paragraph here after the team agrees on severity. Note which issues the team considers most serious and why. Jonathan, the persona, is most affected by issues 5, 6, and 8.

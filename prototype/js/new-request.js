@@ -5,6 +5,8 @@ const categories = [
 	"CAV (CHED/DFA/WES/CES)"
 ];
 
+let checkedBoxes = [];
+let savedQuantities = {};
 
 const credentialCatalog = {
 	undergraduate: {
@@ -225,7 +227,7 @@ function getCurrentLevel() {
 }
 
 let activeCategory = null;
-let allDocumentsVisible = false;
+let displayMode = "default";
 
 function getCategory(name) {
 	const normalized = name.toLowerCase();
@@ -298,29 +300,42 @@ function renderRows() {
 
 	let documents = getDocuments();
 
-	// Apply category filter
-	if (activeCategory) {
+	// SHOW CHECKED DOCUMENTS ONLY
+	if (displayMode === "checked") {
 		documents = documents.filter(doc =>
-			doc.category === activeCategory
+			checkedBoxes.includes(doc.id)
 		);
 	}
 
-	// Apply search filter
-	if (searchValue) {
-		documents = documents.filter(doc =>
-			doc.name.toLowerCase().includes(searchValue)
-		);
+	// NORMAL CATEGORY AND SEARCH FILTERING
+	else if (displayMode !== "all") {
+
+		if (activeCategory) {
+			documents = documents.filter(doc =>
+				doc.category === activeCategory
+			);
+		}
+
+		if (searchValue) {
+			documents = documents.filter(doc =>
+				doc.name.toLowerCase().includes(searchValue)
+			);
+		}
 	}
 
-	// Default state: no filter, no search, and Show All is OFF
-	if (!activeCategory && !searchValue && !allDocumentsVisible) {
+	// DEFAULT EMPTY STATE
+	if (
+		displayMode === "default" &&
+		!activeCategory &&
+		!searchValue
+	) {
 		documentRows.innerHTML = `
-            <tr class="empty-row">
-                <td colspan="4">
-                    Choose a document category or select “Show all Documents”.
-                </td>
-            </tr>
-        `;
+			<tr class="empty-row">
+				<td colspan="4">
+					Choose a document category or select "Show All Documents".
+				</td>
+			</tr>
+		`;
 		return;
 	}
 
@@ -345,11 +360,12 @@ function renderRows() {
 			<td>
                 <label class="document-choice">
                     <input
-                        type="checkbox"
-                        class="document-check"
-                        data-id="${escapeHTML(doc.id)}"
+						type="checkbox"
+						class="document-check"
+						data-id="${escapeHTML(doc.id)}"
 						id="document-${escapeHTML(doc.id)}"
-                    >
+						${checkedBoxes.includes(doc.id) ? "checked" : ""}
+					>
                     <span>${escapeHTML(doc.name)}</span>
                 </label>
             </td>
@@ -359,7 +375,7 @@ function renderRows() {
                         type="number"
                         class="quantity-input"
                         min="1"
-                        value="1"
+                        value="${savedQuantities[doc.id] ?? 1}"
                         data-id="${doc.id}"
 						data-price="${price}"
 						disabled
@@ -375,61 +391,94 @@ function renderRows() {
 	}).join("");
 
 	documentRows.querySelectorAll(".document-check").forEach(
-		checkbox => {
-			checkbox.addEventListener("change", () => {
-				const quantity = checkbox.closest("tr")
-					.querySelector(".quantity-input");
+    checkbox => {
+        checkbox.addEventListener("change", () => {
+            const quantity = checkbox.closest("tr")
+                .querySelector(".quantity-input");
 
-				quantity.disabled = !checkbox.checked;
+            if (checkbox.checked) {
+                if (!checkedBoxes.includes(checkbox.dataset.id)) {
+                    checkedBoxes.push(checkbox.dataset.id);
+                }
+            } else {
+                checkedBoxes = checkedBoxes.filter(
+                    id => id !== checkbox.dataset.id
+                );
+            }
 
-				if (!checkbox.checked) {
-					quantity.value = 1;
-				}
+            quantity.disabled = !checkbox.checked;
 
-				updateTotals();
-			});
-		}
-	);
+            if (!checkbox.checked) {
+                quantity.value = 1;
+                savedQuantities[checkbox.dataset.id] = 1;
+            }
 
-	documentRows.querySelectorAll(".quantity-input").forEach(
-		input => input.addEventListener("input", updateTotals)
-	);
+            updateTotals();
+        });
+    }
+);
+
+	documentRows.querySelectorAll(".quantity-input").forEach(input => {
+		input.addEventListener("input", () => {
+			savedQuantities[input.dataset.id] = input.valueAsNumber || 1;
+			updateTotals();
+		});
+	});
 
 	updateTotals();
 }
 
 // CATEGORY FILTER BUTTONS
 if (filterMenu) {
-	filterMenu.querySelectorAll("button").forEach(button => {
-		button.addEventListener("click", () => {
-			activeCategory = button.dataset.category;
+    filterMenu.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
 
-			filterMenu.querySelectorAll("button").forEach(item => {
-				item.classList.toggle("selected", item === button);
-			});
+            const selectedCategory = button.dataset.category;
 
-			filterMenu.hidden = true;
+            if (activeCategory === selectedCategory) {
+                activeCategory = null;
+                displayMode = "default";
+            } else {
+                activeCategory = selectedCategory;
+                displayMode = "filtered";
+            }
 
-			filterBtn?.setAttribute("aria-expanded", "false");
+            filterMenu.querySelectorAll("button").forEach(item => {
+                item.classList.toggle(
+                    "selected",
+                    item === button && activeCategory !== null
+                );
+            });
 
-			renderRows();
-		});
-	});
+            showAllBtn.classList.remove("selected");
+            showAllBtn.textContent = "Show All Documents";
+            showAllBtn.setAttribute("aria-pressed", "false");
+
+            renderRows();
+        });
+    });
 }
 
 // SHOW ALL BUTTON
 showAllBtn.addEventListener("click", () => {
-	allDocumentsVisible = !allDocumentsVisible;
-	activeCategory = null;
 
-	showAllBtn.classList.toggle("selected", allDocumentsVisible);
-	showAllBtn.setAttribute("aria-pressed", String(allDocumentsVisible));
+    if (displayMode === "all") {
+        displayMode = "checked";
+    } else {
+        displayMode = "all";
+    }
 
-	filterMenu.querySelectorAll("button").forEach(item => {
-		item.classList.remove("selected");
-	});
+    activeCategory = null;
 
-	renderRows();
+    filterMenu.querySelectorAll("button").forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    showAllBtn.classList.add("selected");
+
+    showAllBtn.setAttribute("aria-pressed", "true");
+
+    renderRows();
 });
 
 // STUDENT LEVEL CHANGE
@@ -446,7 +495,26 @@ studentLevel?.addEventListener("change", () => {
 });
 
 // SEARCH
-searchInput?.addEventListener("input", renderRows);
+searchInput?.addEventListener("input", () => {
+    const searchValue = searchInput.value.trim();
+
+    if (!searchValue) {
+        activeCategory = null;
+        displayMode = "default";
+
+        filterMenu.querySelectorAll("button").forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        showAllBtn.classList.remove("selected");
+        showAllBtn.textContent = "Show All Documents";
+        showAllBtn.setAttribute("aria-pressed", "false");
+    } else {
+        displayMode = "filtered";
+    }
+
+    renderRows();
+});
 
 // FILTER DROPDOWN
 filterBtn?.addEventListener("click", () => {
@@ -472,104 +540,99 @@ if (filterMenu) {
 filterBtn?.setAttribute("aria-expanded", "false");
 
 const documentStampFees = {
-    graduate: {
-        1: 30,
-        2: 30,
-        9: 30,
-        10: 30,
-        11: 30,
-        12: 30,
-        13: 30,
-        14: 30,
-        15: 30,
-        21: 30,
-        22: 30,
-        23: 0,
-        24: 30,
-        25: 30,
-        27: 30,
-        28: 30,
-        29: 30,
-        30: 30,
-        31: 30,
-        36: 30,
-        37: 30,
-        42: 30,
-        45: 0,
-        50: 30,
-        1051: 30,
-        1052: 30,
-        1053: 30,
-        1054: 30,
-        1055: 30,
-        1057: 30,
-        1058: 30,
-        1062: 30,
-        1064: 60,
-        1065: 60
-    },
+	graduate: {
+		1: 30,
+		2: 30,
+		9: 30,
+		10: 30,
+		11: 30,
+		12: 30,
+		13: 30,
+		14: 30,
+		15: 30,
+		21: 30,
+		22: 30,
+		23: 0,
+		24: 30,
+		25: 30,
+		27: 30,
+		28: 30,
+		29: 30,
+		30: 30,
+		31: 30,
+		36: 30,
+		37: 30,
+		42: 30,
+		45: 0,
+		50: 30,
+		1051: 30,
+		1052: 30,
+		1053: 30,
+		1054: 30,
+		1055: 30,
+		1057: 30,
+		1058: 30,
+		1062: 30,
+		1064: 60,
+		1065: 60
+	},
 
-    undergraduate: {
-        3: 30,
-        4: 30,
-        5: 30,
-        6: 30,
-        10: 30,
-        11: 30,
-        13: 30,
-        15: 30,
-        21: 30,
-        23: 0,
-        24: 30,
-        25: 30,
-        27: 30,
-        32: 30,
-        33: 30,
-        34: 30,
-        35: 30,
-        45: 0,
-        48: 30,
-        49: 30,
-        50: 30,
-        1051: 30,
-        1053: 30,
-        1054: 30,
-        1055: 30,
-        1056: 0,
-        1058: 30,
-        1063: 30
-    }
+	undergraduate: {
+		3: 30,
+		4: 30,
+		5: 30,
+		6: 30,
+		10: 30,
+		11: 30,
+		13: 30,
+		15: 30,
+		21: 30,
+		23: 0,
+		24: 30,
+		25: 30,
+		27: 30,
+		32: 30,
+		33: 30,
+		34: 30,
+		35: 30,
+		45: 0,
+		48: 30,
+		49: 30,
+		50: 30,
+		1051: 30,
+		1053: 30,
+		1054: 30,
+		1055: 30,
+		1056: 0,
+		1058: 30,
+		1063: 30
+	}
 };
 
 function updateTotals() {
-	const checkedIDs = [...document.querySelectorAll(
-		".document-check:checked"
-	)].map(checkbox => checkbox.dataset.id);
+	const checkedIDs = checkedBoxes;
 	const submitButton = document.getElementById('submissionArea');
 
-	if(checkedIDs.length) {
+	if (checkedIDs.length) {
 		submitButton.hidden = false;
 	} else {
 		submitButton.hidden = true;
 	}
 
 	const level = getCurrentLevel();
-	
+
 	let stampTotal = 0;
 	let documentTotal = 0;
 
 	for (const docId of checkedIDs) {
 		const details = credentialDetails[level]?.[docId] || {};
-		
-		const stampPrice =
-			documentStampFees[level]?.[docId] ?? 0;
 
-		const quantityInput = document.querySelector(
-        `.quantity-input[data-id="${docId}"]`
-    );
+		const stampPrice = documentStampFees[level]?.[docId] ?? 0;
 
-		stampTotal += stampPrice * quantityInput.valueAsNumber;
-		documentTotal += details.price * quantityInput.valueAsNumber;
+		const quantity = savedQuantities[docId] ?? 1;
+
+		stampTotal += stampPrice * quantity;
+		documentTotal += (details.price ?? 0) * quantity;
 	}
 
 	const stampTotalElement = document.getElementById("stampTotal");
@@ -596,15 +659,14 @@ function buildRequestFromForm() {
 
 	const today = new Date();
 
-	const documents = [...document.querySelectorAll('.document-check:checked')].map((checkbox) => {
-		const id = checkbox.dataset.id;
-		const quantityInput = document.querySelector(`.quantity-input[data-id="${id}"]`);
+	const documents = checkedBoxes.map(id => {
+		const name = credentialCatalog[level][id];
 		const details = credentialDetails[level]?.[id] || { price: 0 };
 
 		return {
-			name: checkbox.closest('label').textContent.trim(),
-			quantity: quantityInput.valueAsNumber || 1,
-			price: details.price,
+			name: name,
+			quantity: savedQuantities[id] ?? 1,
+			price: details.price
 		};
 	});
 
@@ -637,7 +699,7 @@ document.getElementById('requestForm').addEventListener('submit', (event) => {
 	window.location.href = 'requests.html';
 });
 
-  // Called by the Update buttons in new-request.html
+// Called by the Update buttons in new-request.html
 function enableFunction(select) {
 	select.disabled = false;
 	select.focus();

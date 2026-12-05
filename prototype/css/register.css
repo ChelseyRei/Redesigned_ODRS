@@ -275,7 +275,8 @@ textarea:focus {
 }
 
 .bad+.err,
-.bad~.err {
+.bad~.err,
+.fld:has(.bad) .err {
     display: block
 }
 

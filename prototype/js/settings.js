@@ -1,11 +1,35 @@
 // settings.js: the Account Settings page (settings.html)
 // accounts.js must load before this file. app.js handles the logo and log out.
 
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
 // Text shown for the radio values
 const DISPLAY_TEXT = {
   status: { undergraduate: 'Undergrad', graduate: 'Graduate' },
   admittedAs: { freshman: 'New Freshman', transferee: 'Transferee' },
 };
+
+// ---------- Show or hide the password ----------
+$$('#main [data-show]').forEach((button) => {
+  button.setAttribute('aria-label', 'Show password');
+  button.addEventListener('click', () => {
+    const input = document.getElementById(button.dataset.show);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    button.classList.toggle('on', show);
+    button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+});
+
+// ---------- 3. Messages and field highlights ----------
+function toast(message, background = 'var(--green-d)') {
+  const el = $('#toast');
+  el.textContent = message;
+  el.style.background = background;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
 
 // Sample program list, the same as on the registration page
 const PROGRAMS = ['BS Computer Science', 'BS Information Technology', 'BS Accountancy',
@@ -214,6 +238,32 @@ const successDialog = document.getElementById('password-success');
 
 passwordForm.addEventListener('submit', (event) => {
   event.preventDefault();
+
+  const pw = $('#oldPassword');
+  const pw2 = $('#newPassword');
+  const confPas = $('#confirm-password-input');
+
+  let formatWrong = false;
+
+  [pw, pw2, confPas].forEach(input => {
+      input.classList.remove('bad');
+  });
+
+  if (pw.value.length < 8) {
+      pw.classList.add('bad');
+      formatWrong = true;
+  }
+
+  if (pw2.value.length < 8) {
+      pw2.classList.add('bad');
+      formatWrong = true;
+  }
+
+  if (confPas.value !== pw2.value) {
+      confPas.classList.add('bad');
+      formatWrong = true;
+  }
+
   const { newPassword, confirmPassword } = passwordForm.elements;
   confirmPassword.setCustomValidity(
     newPassword.value === confirmPassword.value ? '' : 'Passwords do not match.'

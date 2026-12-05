@@ -208,18 +208,27 @@
         <form id="password-form" class="password-form">
           <div class="field">
             <label for="old-password">Old Password:<span class="required" aria-hidden="true">*</span></label>
-            <input id="old-password" type="password" name="oldPassword" autocomplete="current-password" placeholder="Old Password" required>
+            <div class="pw">
+              <input id="oldPassword" type="password" placeholder="Password" data-req>
+              <button type="button" data-show="oldPassword"></button></div>
+            <div class="err">Use at least 8 characters.</div>
           </div>
           <div class="field">
             <label for="new-password">New Password:<span class="required" aria-hidden="true">*</span></label>
-            <input id="new-password" type="password" name="newPassword" autocomplete="new-password" placeholder="New Password" required>
+            <div class="pw">
+              <input id="newPassword" type="password" placeholder="Password" data-req>
+              <button type="button" data-show="newPassword"></button></div>
+            <div class="err">Use at least 8 characters.</div>
           </div>
           <div class="field">
             <label for="confirm-password-input">Confirm New Password:<span class="required" aria-hidden="true">*</span></label>
-            <input id="confirm-password-input" type="password" name="confirmPassword" autocomplete="new-password" placeholder="Confirm New Password" required>
+            <div class="pw">
+              <input id="confirm-password-input" type="password" name="confirmPassword" autocomplete="new-password" placeholder="Confirm New Password" data-req>
+              <button type="button" data-show="confirm-password-input"></button></div>
+            <div class="err">Passwords do not match.</div>
           </div>
           <div>
-            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="submit" id="submit" class="btn btn-primary">Submit</button>
           </div>
         </form>
       </div>
@@ -233,6 +242,8 @@
   <p>© 2026 Polytechnic University of the Philippines | <a href="https://www.pup.edu.ph/terms/" target="_blank" rel="noopener noreferrer">Terms of Use</a> | <a href="https://www.pup.edu.ph/privacy/" target="_blank" rel="noopener noreferrer">Privacy Statement</a></p>
   <p>Contact us at: <a href="tel:5335-1787">5335-1787</a> local 285, 238, 389, 293, 740 · Ground Flr., South Wing, Main Bldg., PUP Main Campus, Sta. Mesa, Manila</p>
 </footer>
+
+<div class="toast" id="toast"></div>
 
 <!-- Dialogs -->
 

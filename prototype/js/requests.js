@@ -2,26 +2,7 @@
 // Saved requests (from new-request.html) appear first, then the sample rows.
 // requests-store.js must load before this file.
 
-const SAMPLE_REQUESTS = [
-  {
-    controlNumber: '123456-0164', dateFiled: '17/11/2026', dateVerified: '17/11/2026',
-    documents: [{ name: 'Informative Copy of Grades', quantity: 1 }],
-    clearance: 'Undergraduate Students', course: 'BACHELOR OF SCIENCE IN COMPUTER SCIENCE',
-    purpose: 'Scholarship', status: 'For Receiving', paid: false, releaseDate: 'Not yet scheduled',
-  },
-  {
-    controlNumber: '20260720-0164', dateFiled: '20/07/2026', dateVerified: '21/07/2026',
-    documents: [{ name: 'Transcript of Records', quantity: 1 }],
-    clearance: 'Undergraduate Students', course: 'BACHELOR OF SCIENCE IN COMPUTER SCIENCE',
-    purpose: 'Scholarship', status: 'Ready for Pickup', paid: true, releaseDate: 'November 30, 2026',
-  },
-  {
-    controlNumber: '20250416-0020', dateFiled: '16/04/2025', dateVerified: '21/04/2025',
-    documents: [{ name: 'Informative Copy of Grades', quantity: 1 }],
-    clearance: 'Undergraduate Students', course: 'BACHELOR OF SCIENCE IN COMPUTER SCIENCE',
-    purpose: 'Scholarship', status: 'Released', paid: true, releaseDate: '',
-  },
-];
+const SAMPLE_REQUESTS = [];
 
 // Tag color for each status
 const STATUS_TAGS = {

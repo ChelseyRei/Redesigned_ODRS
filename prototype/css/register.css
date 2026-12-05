@@ -326,7 +326,7 @@ textarea:focus {
     display: grid;
     grid-template-columns: 1fr 1fr 1.25fr;
     gap: 18px;
-    align-items: start
+    align-items: stretch;
 }
 
 .card {
@@ -334,6 +334,8 @@ textarea:focus {
     border: 1px solid var(--line);
     border-radius: 10px;
     overflow: hidden
+    display: flex;
+    flex-direction: column;
 }
 
 .card h3 {
